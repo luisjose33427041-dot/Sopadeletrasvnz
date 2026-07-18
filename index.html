@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clickea y Gana - Juego</title>
+<style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #iniciar-juego {
+            display: none;
+        }
+
+        .screen-container {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* LOBBY */
+        .lobby-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffffff;
+            padding: 20px;
+            z-index: 10;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+
+        .top-bar {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .user-id-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            color: #f6d365;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border: 1px solid rgba(246, 211, 101, 0.2);
+        }
+
+        .balance-display {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .balance-label {
+            font-size: 0.75rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .balance-amount {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #48bb78;
+            text-shadow: 0 0 10px rgba(72, 187, 120, 0.4);
+        }
+
+        .wallet-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-wallet {
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2), inset 0 2px 3px rgba(255,255,255,0.2);
+            transform: translateY(0);
+        }
+
+        .btn-wallet:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .btn-recharge {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+
+        .btn-withdraw {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            color: white;
+        }
+
+        .btn-wallet.disabled {
+            background: #4a5568 !important;
+            color: #a0aec0 !important;
+            cursor: not-allowed !important;
+            box-shadow: none !important;
+        }
+
+        .center-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin: auto 0;
+            padding: 40px 0;
+        }
+
+        .game-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .game-subtitle {
+            font-size: 1rem;
+            color: #a0aec0;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+
+        .btn-play-3d {
+            position: relative;
+            display: inline-block;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 25px 70px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            box-shadow: 
+                0 15px 0 #b3243c,
+                0 20px 25px rgba(255, 65, 108, 0.5),
+                inset 0 4px 6px rgba(255, 255, 255, 0.4),
+                inset 0 -4px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.1s ease-in-out;
+            cursor: pointer;
+            letter-spacing: 3px;
+        }
+
+        .btn-play-3d:hover {
+            background: linear-gradient(135deg, #ff5279 0%, #ff5c3c 100%);
+        }
+
+        .btn-play-3d:active {
+            top: 10px;
+            box-shadow: 
+                0 5px 0 #b3243c,
+                0 10px 15px rgba(255, 65, 108, 0.4),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .footer-bar {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-policy {
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-policy:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        /* ARENA / SALA DE ESPERA */
+        .arena-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            z-index: 5;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .arena-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0,0,0,0) 20%, rgba(0,0,0,0.7) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .arena-top-bar {
+            width: 100%;
+            max-width: 800px;
+            padding: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 4;
+            margin-bottom: 5px;
+        }
+
+        .arena-badge {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .arena-badge-right {
+            align-items: flex-end;
+        }
+
+        .arena-label {
+            font-size: 0.65rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .arena-val {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #48bb78;
+        }
+
+        .arena-pool-val {
+            color: #f6d365;
+        }
+
+        .timer-display {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #f6d365;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 4px 15px;
+            border-radius: 20px;
+            border: 2px solid rgba(246, 211, 101, 0.4);
+            backdrop-filter: blur(6px);
+        }
+
+        /* Botón de puntaje 3D interactivo */
+        .score-display-btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+            color: #ffffff;
+            border: 2px solid #a78bfa;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 900;
+            box-shadow: 0 4px 0 #4c1d95, 0 6px 12px rgba(139, 92, 246, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .score-display-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #4c1d95;
+        }
+        .score-display-btn span {
+            font-size: 0.6rem;
+            color: #ddd6fe;
+        }
+
+        /* Ventana flotante con scroll de usuarios */
+        .modal-usuarios {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content-box {
+            background: #1e293b;
+            border: 2px solid #475569;
+            width: 90%;
+            max-width: 380px;
+            max-height: 70vh;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+            color: #f6d365;
+            font-weight: bold;
+        }
+        .modal-close-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .usuarios-scroll-list {
+            overflow-y: auto;
+            max-height: 45vh;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 5px;
+        }
+        .usuario-row {
+            background: rgba(255,255,255,0.05);
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #cbd5e0;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .game-main-area {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 650px;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .btn-entrar, .btn-volver-lobby {
+            padding: 10px 30px;
+            font-size: 1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            transition: all 0.2s ease;
+        }
+
+        .btn-volver-lobby {
+            background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+            font-size: 0.8rem;
+            padding: 8px 20px;
+        }
+
+        .btn-entrar:disabled {
+            background: #475569 !important;
+            color: #94a3b8 !important;
+            cursor: not-allowed !important;
+            box-shadow: none !important;
+        }
+
+        #iniciar-juego:checked ~ .screen-container .lobby-screen {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+        
+     /* Botón flotante independiente para regresar al lobby */
+        .btn-flotante-lobby-independiente {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 0 #7f1d1d, 0 6px 10px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.1s ease-in-out;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-flotante-lobby-independiente:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #7f1d1d, 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .btn-flotante-lobby-independiente:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #475569 0%, #334155 100%);
+        }
+        
+        /* PANEL LATERAL DESLIZANTE */
+        .side-panel {
+            position: absolute;
+            top: 0;
+            left: -280px;
+            width: 260px;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 20;
+            transition: left 0.4s ease-in-out;
+            padding: 80px 20px 20px 20px;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+        }
+       
+        .btn-mejores-posiciones-3d {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 0.95rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 0 #b45309, 0 10px 20px rgba(245, 158, 11, 0.4);
+            transition: all 0.1s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-mejores-posiciones-3d:hover {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+
+        .btn-mejores-posiciones-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b45309, 0 5px 10px rgba(245, 158, 11, 0.3);
+        }
+
+        .side-panel.abierto {
+            left: 0;
+        }
+
+        .side-panel-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            color: #cbd5e1;
+            padding-bottom: 40px;
+        }
+
+        .menu-section {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-section-title {
+            color: #f6d365;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 15px;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+            color: #ffffff;
+        }
+
+        .menu-icon {
+            margin-right: 12px;
+            font-size: 1.1rem;
+            display: inline-block;
+            width: 20px;
+            text-align: center;
+        }
+
+        .btn-logout {
+            margin-top: 15px;
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            border: none;
+            color: white;
+            font-weight: bold;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .btn-logout:hover {
+            background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .side-panel-toggle {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: #0f172a;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 25;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .side-panel-toggle.abierto {
+            left: 270px;
+        }
+        /* ESTILOS TABLERO 3D 10x10 */
+        .tablero-arena-container {
+            perspective: 1000px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .tablero-3d-10x10 {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 4px;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 10px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 95vw;
+            max-width: 400px;
+            aspect-ratio: 1 / 1;
+        }
+
+        .cuadro-interrogacion-3d {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            color: #ffffff;
+            font-size: clamp(0.9rem, 4vw, 1.2rem);
+            cursor: pointer;
+            box-shadow: 0 3px 0 #1e40af, 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.1s ease;
+            user-select: none;
+        }
+
+        .cuadro-interrogacion-3d:hover {
+            background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+        }
+
+        .cuadro-interrogacion-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #1e40af, 0 3px 5px rgba(0,0,0,0.3);
+        }
+        .ronda-header {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #f6d365;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 8px 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(246, 211, 101, 0.4);
+            margin-bottom: 10px;
+            margin-top: 20px;
+            z-index: 10;
+        }
+
+        .lista-palabras-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+            margin-bottom: 30px;
+            width: 95%;
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        .palabra-item {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 0 #047857, 0 4px 6px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-transform: uppercase;
+        }
+        
+        /* Nuevos estilos para el juego */
+        .letra-seleccionada { background: #ef4444 !important; box-shadow: 0 0 10px #ef4444 !important; }
+        .letra-bloqueada { background: #10b981 !important; cursor: not-allowed !important; pointer-events: none; }
+        .letra-colision { background: #f97316 !important; box-shadow: 0 0 15px #f97316 !important; transition: background 0.3s; }
+        
+        #toast-container {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            z-index: 10000; display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+        }
+        .toast-msg {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white;
+            padding: 12px 24px; border-radius: 50px; font-weight: bold; font-size: 1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3); animation: slideDown 0.3s ease-out, fadeOut 0.3s ease-in 1.5s forwards;
+        }
+        @keyframes slideDown { from { top: -50px; opacity: 0; } to { top: 0; opacity: 1; } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateY(-20px); } }
+
+        #pantalla-final {
+            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(10, 10, 26, 0.95); z-index: 99999; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; backdrop-filter: blur(15px);
+        }
+        .modal-neon-3d {
+            background: linear-gradient(145deg, #1e1e38, #131326);
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 20px #00ffcc, inset 0 0 15px #00ffcc;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 450px;
+            transform-style: preserve-3d;
+            animation: floatNeon 3s infinite ease-in-out;
+        }
+        @keyframes floatNeon {
+            0%, 100% { transform: translateY(0) rotateX(2deg); }
+            50% { transform: translateY(-10px) rotateX(-2deg); box-shadow: 0 10px 30px #00ffcc, inset 0 0 20px #00ffcc; }
+        }
+        .neon-title {
+            color: #fff;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+            margin-bottom: 20px;
+        }
+        .ranking-list-neon {
+            max-height: 50vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 5px;
+        }
+        .ranking-item-neon {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #ff00ff;
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #e0e0e0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        .ranking-item-neon:hover { transform: scale(1.02); }
+        .ranking-item-neon.yo {
+            background: linear-gradient(90deg, rgba(255,0,255,0.2) 0%, rgba(0,255,204,0.2) 100%);
+            border-left: 4px solid #00ffcc;
+            border-right: 4px solid #ff00ff;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+        }
+        .ranking-details {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+        .premio-bs {
+            color: #00ffcc;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-shadow: 0 0 5px #00ffcc;
+        }
+        .btn-cerrar-neon {
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: transparent;
+            color: #00ffcc;
+            border: 2px solid #00ffcc;
+            border-radius: 50px;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px #00ffcc inset;
+        }
+        .btn-cerrar-neon:hover {
+            background: #00ffcc;
+            color: #000;
+            box-shadow: 0 0 20px #00ffcc;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="iniciar-juego">
+
+    <div class="screen-container">
+        
+        <div class="arena-screen">
+            <div class="arena-overlay"></div>
+            
+            <div class="arena-top-bar">
+                <div class="arena-badge">
+                    <span class="arena-label">Saldo</span>
+                    <span class="arena-val" id="arena-balance-amount">0.00 BS</span>
+                </div>
+                
+                <button class="score-display-btn" id="btn-abrir-usuarios">
+                    <span>Puntaje (Ver Todos)</span>
+                    <strong id="mi-puntaje-independiente">0</strong>
+                </button>
+
+                <div class="timer-display" id="timer-counter">Registro 30s</div>
+                
+                <div class="arena-badge arena-badge-right">
+                    <span class="arena-label">Pool / Premio</span>
+                    <span class="arena-val arena-pool-val" id="arena-pool-amount">0.00 BS</span>
+                </div>
+            </div>
+            
+            <div class="game-main-area">
+                <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 5px;">
+                    <div style="font-weight: bold; color: #f6d365; font-size: 0.9rem;" id="fase-info-label">Abierto registro de jugadores</div>
+                    <label for="iniciar-juego" class="btn-volver-lobby" id="btn-regresar-lobby-visual" style="display: none;">Salir al Lobby</label>
+                </div>
+                <button class="btn-entrar" id="btn-entrar-juego">¡Entrar a la Partida!</button>
+            </div>
+            <!-- INTERFAZ DE RONDAS Y TABLERO -->
+            <div id="ronda-header" class="ronda-header">Ronda actual 1/5</div>
+            
+            <div class="tablero-arena-container">
+                <div class="tablero-3d-10x10" id="tablero-3d-grid">
+                    <!-- Generado dinámicamente sin errores -->
+                </div>
+            </div>
+<div style="display: flex; justify-content: center; width: 100%; margin-top: 15px; z-index: 50;">
+                <button id="btn-flotante-lobby" class="btn-flotante-lobby-independiente">⛔ Regresar Lobby</button>
+            </div>
+            <!-- LISTA DE PALABRAS Y CUENTA REGRESIVA -->
+            <div id="lista-palabras" class="lista-palabras-container"></div>
+            <div id="cuenta-regresiva-overlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:50; justify-content:center; align-items:center; flex-direction:column; backdrop-filter: blur(5px);">
+                <div id="cuenta-numero" style="font-size:8rem; color:#f6d365; font-weight:900; text-shadow:0 0 20px #f59e0b;">5</div>
+            </div>
+            
+            
+        </div>
+
+        <div class="lobby-screen">
+            <div class="side-panel" id="lobby-side-panel" style="overflow-y: auto;">
+                <div class="side-panel-content">
+                    <div class="menu-section">
+                        <h3 class="menu-section-title">Cuenta</h3>
+                        <button class="menu-item"><span class="menu-icon">👤</span> Perfil y Estadísticas</button>
+                        <button class="menu-item"><span class="menu-icon">🏆</span> Mis Récords</button>
+                        <button class="menu-item"><span class="menu-icon">⚙️</span> Ajustes de Cuenta</button>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3 class="menu-section-title">Comunidad</h3>
+                        <button class="menu-item"><span class="menu-icon">👥</span> Amigos / Social</button>
+                        <button class="menu-item btn-mejores-posiciones-3d"><span class="menu-icon">🌍</span> Clasificación Global</button>
+                    </div>
+
+                    <div class="menu-section">
+                        <h3 class="menu-section-title">Soporte y Juego</h3>
+                        <button class="menu-item"><span class="menu-icon">🔊</span> Audio y Gráficos</button>
+                        <button class="menu-item"><span class="menu-icon">🎨</span> Tema / Apariencia</button>
+                        <button class="menu-item"><span class="menu-icon">📖</span> Tutorial / Cómo Jugar</button>
+                        <button class="menu-item"><span class="menu-icon">❓</span> Ayuda y Soporte</button>
+                    </div>
+
+                    <button class="menu-item btn-logout"><span class="menu-icon">🚪</span> Cerrar Sesión</button>
+                </div>
+            </div>
+            
+            <button class="side-panel-toggle" id="btn-toggle-panel">◀</button>
+            
+            <div class="top-bar">
+                <div class="user-id-badge" id="user-id-display">ID: CARGANDO...</div>
+                <div class="balance-display">
+                    <span class="balance-label">Saldo Disponible</span>
+                    <span class="balance-amount">0.00 BS</span>
+                </div>
+                <div class="wallet-actions">
+                    <button class="btn-wallet btn-recharge" id="btn-recol">Recargar</button>
+                    <button class="btn-wallet btn-withdraw" id="btn-retir">Retirar</button>
+                </div>
+            </div>
+
+            <audio id="lobby-music" loop preload="auto">
+                <source src="https://mp3tourl.com/audio/1784074956689-6a191149-e721-46a7-b0c3-13d3b825b59c.mp3" type="audio/mpeg">
+            </audio>
+
+            <button id="btn-audio-toggle" style="position: fixed; top: 15px; left: 15px; z-index: 1000; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 8px 12px; border-radius: 50%; cursor: pointer; font-size: 16px;">
+                🔊
+            </button>
+
+            <div class="center-stage">
+                <h1 class="game-title">Clickea y Gana</h1>
+                <p class="game-subtitle">¡Guerra de Sopa de Letras 3D en tiempo real!</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+                    <label for="iniciar-juego" class="btn-play-3d">¡Jugar!</label>
+                </div>
+            </div>
+            
+            <div class="footer-bar">
+                <button id="btn-abrir-privacidad" class="btn-policy">Política y Privacidad</button>
+            </div>
+        </div>
+
+    </div>
+<div id="toast-container"></div>
+    
+    <div id="pantalla-final">
+        <div class="modal-neon-3d">
+            <h1 class="neon-title">¡Resultados!</h1>
+            <p style="color: #cbd5e1; margin-bottom: 20px;" id="texto-estado-premios">Esperando la distribución de premios por el panel...</p>
+            <div class="ranking-list-neon" id="ranking-final-list"></div>
+            <button class="btn-cerrar-neon" id="btn-cerrar-pantalla-final" style="display: none;">Entendido y Continuar</button>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+<div class="modal-usuarios" id="modal-lista-usuarios">
+        <div class="modal-content-box">
+            <div class="modal-header">
+                <h3>Usuarios en Partida</h3>
+                <button class="modal-close-btn" id="cerrar-modal-usuarios">X</button>
+            </div>
+            <div class="usuarios-scroll-list" id="contenedor-usuarios-scroll"></div>
+        </div>
+    </div>
+    
+    <div id="modal-politica-privacidad" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:9999;">
+        <div style="background:#1e1e2f; padding:25px; border-radius:12px; width:90%; max-width:600px; color:#fff; position:relative; max-height:80vh; overflow-y:auto; font-family:sans-serif; box-shadow:0 4px 20px rgba(0,0,0,0.5);">
+            <button id="cerrar-modal-privacidad" style="position:absolute; top:15px; right:15px; background:none; border:none; color:#fff; font-size:22px; cursor:pointer;">&times;</button>
+            <h2 style="margin-top:0; color:#4e73df;">Política de Privacidad</h2>
+            <div style="font-size:13px; line-height:1.6; color:#d0d0e0;">
+                <p><strong>Última actualización:</strong> Julio de 2026</p>
+                <p>En nombre de [Sopa de Letras] , respetamos y protegemos la privacidad de nuestros usuarios.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-usuarios" id="modal-registro-correo" style="display: flex; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); justify-content: center; align-items: center; z-index: 99999;">
+        <div class="modal-content-box" style="background: #1e293b; padding: 25px; border-radius: 12px; max-width: 340px; width: 90%; text-align: center; border: 1px solid #475569; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            <div class="modal-header" style="margin-bottom: 15px;">
+                <h3 style="color: #f6d365; font-size: 1.3rem;">Acceso al Juego</h3>
+            </div>
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 15px;">Inicia sesión con Google o regístrate manualmente.</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button id="btn-google-login" style="width: 100%; padding: 12px; background: #ffffff; color: #334155; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    Continuar con Google
+                </button>
+
+                <div style="border-top: 1px solid #475569; margin: 5px 0;"></div>
+
+                <input type="email" id="input-correo-manual" placeholder="Correo electrónico" style="padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 0.9rem; outline: none;">
+                <input type="password" id="input-clave-manual" placeholder="Contraseña (mín. 6 caracteres)" style="padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 0.9rem; outline: none;">
+                
+                <div style="display: flex; gap: 8px;">
+                    <button id="btn-login-manual" style="flex: 1; padding: 10px; background: #3b82f6; color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem;">Iniciar Sesión</button>
+                    <button id="btn-registro-manual" style="flex: 1; padding: 10px; background: #10b981; color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem;">Registrarse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="modal-usuarios" id="modal-bot-fantasma" style="display: none;">
+    <div class="modal-content-box" style="text-align: center; border-color: #f59e0b;">
+        <div class="modal-header">
+            <h3 style="color: #f59e0b;">Panel de Bot Fantasma</h3>
+            <button class="modal-close-btn" id="cerrar-modal-bot">X</button>
+        </div>
+        <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 15px;">
+            Habilita un bot fantasma para poder iniciar la partida de prueba sin afectar los saldos ni los pools.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <button id="btn-activar-bot-fantasma" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;">Habilitar Bot Fantasma</button>
+        </div>
+    </div>
+</div>
+    <div class="modal-usuarios" id="modal-cambiar-apodo" style="display: none;">
+        <div class="modal-content-box" style="text-align: center;">
+            <div class="modal-header">
+                <h3>Configurar Apodo</h3>
+            </div>
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 15px;">
+                Elige un apodo para ubicarte fácilmente en el panel. <strong>¡Atención! Este cambio es totalmente irreversible.</strong>
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <input type="text" id="input-nuevo-apodo" placeholder="Ej. El Mostro" maxlength="15" style="padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 0.95rem; outline: none; text-align: center;">
+                <button id="btn-guardar-apodo" style="width: 100%; padding: 10px; background: linear-gradient(135deg, #22c55e 0%, #15803d 100%); color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;">Guardar Apodo</button>
+            </div>
+        </div>
+    </div>
+<script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, onValue, set, get, push, update, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { 
+            getAuth, 
+            onAuthStateChanged, 
+            GoogleAuthProvider, 
+            signInWithPopup, 
+            signOut,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC8i-z2hKeTJxuRbxDCgEa8widX1qJY9bM",
+            authDomain: "simon-dice-b116e.firebaseapp.com",
+            databaseURL: "https://simon-dice-b116e-default-rtdb.firebaseio.com",
+            projectId: "simon-dice-b116e",
+            storageBucket: "simon-dice-b116e.firebasestorage.app",
+            messagingSenderId: "12315510656",
+            appId: "1:12315510656:web:cf28af99353f5c4971e365",
+            measurementId: "G-GWTYQW6BHM"
+        };
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+        
+        verificarYCrearDiccionario(db);
+
+        function verificarYCrearDiccionario(database) {
+            const diccionarioRef = ref(database, 'diccionario_fijo');
+            runTransaction(diccionarioRef, (currentData) => {
+                if (currentData === null) {
+                    const palabras = [
+                        "perro", "gato", "casa", "arbol", "carro", "libro", "mesa", "silla", "sol", "luna",
+                        "agua", "fuego", "tierra", "aire", "computadora", "telefono", "reloj", "llave", "puerta", "ventana",
+                        "ciudad", "pais", "pueblo", "calle", "camino", "puente", "rio", "mar", "lago", "monte",
+                        "juan", "pedro", "maria", "ana", "luis", "carlos", "jose", "sofia", "lucia", "diego",
+                        "leon", "tigre", "oso", "lobo", "zorro", "jirafa", "elefante", "cebra", "mono", "raton",
+                        "aguila", "loro", "pato", "gallo", "pollo", "pez", "tiburon", "ballena", "delfin", "pulpo",
+                        "manzana", "platano", "uva", "naranja", "limon", "fresa", "mango", "pera", "piña", "sandia",
+                        "tomate", "papa", "cebolla", "ajo", "zanahoria", "lechuga", "arroz", "trigo", "maiz", "frijol",
+                        "madrid", "paris", "roma", "berlin", "londres", "tokio", "pekin", "el Cairo", "lima", "bogota",
+                        "mexico", "caracas", "quito", "santiago", "buenos Aires", "brasilia", "montevideo", "asuncion", "la Paz", "sucre",
+                        "camisa", "pantalon", "zapato", "media", "gorra", "chaqueta", "vestido", "falda", "corbata", "reloj",
+                        "oro", "plata", "cobre", "hierro", "plomo", "zinc", "aluminio", "bronce", "platino", "mercurio",
+                        "medico", "abogado", "ingeniero", "profesor", "doctor", "dentista", "policia", "bombero", "soldado", "piloto",
+                        "guitarra", "piano", "violin", "flauta", "tambor", "trompeta", "arpa", "saxofon", "organo", "bajo",
+                        "futbol", "beisbol", "basket", "tenis", "natacion", "atletismo", "boxeo", "ciclismo", "ajedrez", "karate",
+                        "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+                        "noviembre", "diciembre", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo", "tiempo",
+                        "rojo", "azul", "verde", "amarillo", "negro", "blanco", "gris", "marron", "rosa", "morado",
+                        "cuadrado", "circulo", "triangulo", "rectangulo", "rombo", "linea", "punto", "plano", "cubo", "esfera",
+                        "guitarra", "musica", "cancion", "ritmo", "baile", "teatro", "cine", "pintura", "estatua", "museo",
+                        "hospital", "escuela", "colegio", "iglesia", "hotel", "banco", "tienda", "mercado", "fabrica", "granja",
+                        "carta", "postal", "correo", "paquete", "sello", "sobre", "papel", "lapiz", "pluma", "tinta",
+                        "espejo", "peine", "cepillo", "jabon", "toalla", "crema", "perfume", "tijeras", "aguja", "hilo",
+                        "plato", "vaso", "taza", "cuchara", "tenedor", "cuchillo", "sarten", "olla", "horno", "cocina",
+                        "cama", "almohada", "saba", "manta", "ropero", "espejo", "cuadro", "alfombra", "lampara", "cortina",
+                        "padre", "madre", "hijo", "hija", "hermano", "hermana", "abuelo", "abuela", "tio", "tia",
+                        "primo", "prima", "sobrino", "sobrina", "esposo", "esposa", "amigo", "amiga", "vecino", "compañero",
+                        "queso", "pan", "leche", "huevo", "carne", "pollo", "pescado", "sal", "azucar", "aceite",
+                        "harina", "mantequilla", "cafe", "te", "jugo", "refresco", "vino", "cerveza", "agua", "hielo",
+                        "nieve", "lluvia", "viento", "tormenta", "trueno", "rayo", "nube", "niebla", "granizo", "clima",
+                        "verano", "invierno", "otoño", "primavera", "estacion", "año", "mes", "semana", "dia", "hora",
+                        "minuto", "segundo", "mañana", "tarde", "noche", "madrugada", "ayer", "hoy", "mañana", "fecha",
+                        "norte", "sur", "este", "oeste", "brujula", "mapa", "globo", "atlas", "escala", "ruta",
+                        "avion", "tren", "barco", "submarino", "moto", "bici", "camion", "bus", "metro", "taxi",
+                        "cohete", "satelite", "planeta", "estrella", "galaxia", "universo", "cosmos", "orbita", "gravedad", "telescopio",
+                        "algebra", "geometria", "calculo", "fisica", "quimica", "biologia", "historia", "geografia", "arte", "idioma",
+                        "español", "ingles", "frances", "aleman", "italiano", "portugues", "chino", "japones", "ruso", "arabe",
+                        "libro", "revista", "diario", "folleto", "novela", "poema", "cuento", "fabula", "leyenda", "mito",
+                        "televisor", "radio", "camara", "video", "cine", "actor", "actriz", "director", "guion", "premio",
+                        "boda", "fiesta", "cumpleaños", "bautizo", "reunion", "cena", "almuerzo", "desayuno", "merienda", "brindis",
+                        "arroz", "pasta", "sopa", "ensalada", "pure", "guiso", "asado", "frito", "horneado", "vapor",
+                        "hormiga", "abeja", "avispa", "mariposa", "mosca", "mosquito", "escarabajo", "cucaracha", "araña", "alacran",
+                        "serpiente", "tortuga", "cocodrilo", "lagarto", "iguana", "sapo", "rana", "salamandra", "triton", "renacuajo",
+                        "pino", "roble", "palmera", "rose", "clavel", "girasol", "orquidea", "tulipan", "margarita", "lirio",
+                        "trigo", "cebada", "centeno", "avena", "sorgon", "mijo", "soja", "lenteja", "garbanzo", "guisante",
+                        "oro", "diamante", "rubi", "esmeralda", "zafiro", "perla", "jade", "opalo", "turquesa", "cuarzo",
+                        "hierro", "acero", "carbon", "petroleo", "gas", "energia", "electricidad", "fuerza", "potencia", "trabajo",
+                        "fabrica", "taller", "oficina", "estudio", "laboratorio", "clinica", "farmacia", "optica", "gimnasio", "estadio",
+                        "teatro", "auditorio", "palacio", "castillo", "torre", "muralla", "templo", "catedral", "capilla", "altar",
+                        "parque", "jardin", "bosque", "selva", "desierto", "sabana", "tundra", "pradera", "valle", "llanura"
+                    ];
+                    const diccionarioData = {};
+                    palabras.forEach((palabra, index) => {
+                        diccionarioData[`palabra_${index + 1}`] = palabra;
+                    });
+                    return diccionarioData;
+                }
+                return undefined;
+            });
+        }
+
+        let myId = '';
+        let correoActualGlobal = '';
+        let perfilExpandido = false;
+        let currentSaldo = 0;
+        let estaInscrito = false;
+        let misPuntos = 0;
+
+        const userIdDisplayEl = document.getElementById('user-id-display');
+        const modalCorreo = document.getElementById('modal-registro-correo');
+        const btnGoogleLogin = document.getElementById('btn-google-login');
+        const btnTogglePanel = document.getElementById('btn-toggle-panel');
+        const lobbySidePanel = document.getElementById('lobby-side-panel');
+        const btnLoginManual = document.getElementById('btn-login-manual');
+        const btnRegistroManual = document.getElementById('btn-registro-manual');
+        const inputCorreoManual = document.getElementById('input-correo-manual');
+        const inputClaveManual = document.getElementById('input-clave-manual');
+
+        if (btnTogglePanel && lobbySidePanel) {
+            btnTogglePanel.addEventListener('click', (e) => {
+                e.stopPropagation();
+                lobbySidePanel.classList.toggle('abierto');
+                btnTogglePanel.classList.toggle('abierto');
+                btnTogglePanel.textContent = lobbySidePanel.classList.contains('abierto') ? '▶' : '◀';
+            });
+        }
+
+        if (lobbySidePanel) {
+            const menuItems = lobbySidePanel.querySelectorAll('.menu-item');
+            menuItems.forEach((item) => {
+                if (item.classList.contains('btn-logout') || item.classList.contains('btn-mejores-posiciones-3d')) {
+                    return;
+                }
+                item.addEventListener('click', () => {
+                    const textoBoton = item.textContent.trim();
+                    lobbySidePanel.classList.remove('abierto');
+                    btnTogglePanel.classList.remove('abierto');
+                    btnTogglePanel.textContent = '◀';
+
+                    if (textoBoton.includes("Perfil y Estadísticas")) {
+                        alert(`📋 Perfil del Jugador:\n- UID: ${myId || "Cargando..."}\n- Correo: ${correoActualGlobal || "No registrado"}\n- Puntos acumulados: ${misPuntos}`);
+                    } else if (textoBoton.includes("Mis Récords")) {
+                        alert(`🏆 Tus Récords:\n- Puntos actuales: ${misPuntos}\n- Partidas activas.`);
+                    } else if (textoBoton.includes("Ajustes de Cuenta")) {
+                        const modalApodo = document.getElementById('modal-cambiar-apodo');
+                        if (localStorage.getItem('apodo_fijado_' + myId) === 'true') {
+                            alert("⚠️ Ya has configurado tu apodo anteriormente.");
+                        } else if (modalApodo) {
+                            modalApodo.style.display = 'flex';
+                        }
+                    } else if (textoBoton.includes("Amigos / Social")) {
+                        alert("👥 Sección Social en desarrollo.");
+                    } else if (textoBoton.includes("Audio y Gráficos")) {
+                        alert("🔊 Configuración de Audio y Gráficos activa.");
+                    } else if (textoBoton.includes("Tema / Apariencia")) {
+                        alert("🎨 Modo Oscuro Neón activado por defecto.");
+                    } else if (textoBoton.includes("Tutorial / Cómo Jugar")) {
+                        alert("📖 Cómo Jugar próximamente.");
+                    } else if (textoBoton.includes("Ayuda y Soporte")) {
+                        alert("❓ Soporte oficial disponible vía WhatsApp.");
+                    }
+                });
+            });
+
+            const btnClasificacionGlobal = lobbySidePanel.querySelector('.btn-mejores-posiciones-3d');
+            const modalUsuariosLista = document.getElementById('modal-lista-usuarios');
+            if (btnClasificacionGlobal && modalUsuariosLista) {
+                btnClasificacionGlobal.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    lobbySidePanel.classList.remove('abierto');
+                    btnTogglePanel.classList.remove('abierto');
+                    btnTogglePanel.textContent = '◀';
+                    modalUsuariosLista.style.display = 'flex';
+                });
+            }
+
+            const btnLogout = lobbySidePanel.querySelector('.btn-logout');
+            if (btnLogout) {
+                btnLogout.addEventListener('click', async () => {
+                    if (confirm("¿Estás seguro de que deseas cerrar sesión?")) {
+                        try {
+                            await signOut(auth);
+                            window.location.reload();
+                        } catch (error) {
+                            alert("Error al cerrar sesión: " + error.message);
+                        }
+                    }
+                });
+            }
+        }
+
+        function continuarConSesion(correoUsuario) {
+            correoActualGlobal = correoUsuario;
+            if (userIdDisplayEl) {
+                userIdDisplayEl.style.cursor = 'pointer';
+                userIdDisplayEl.title = 'Clic para ver/ocultar información de cuenta';
+                userIdDisplayEl.textContent = `ID: ${myId.substring(0, 8).toUpperCase()}...`;
+            }
+        }
+
+        if (userIdDisplayEl && !userIdDisplayEl.dataset.listenerPerfil) {
+            userIdDisplayEl.dataset.listenerPerfil = 'true';
+            userIdDisplayEl.addEventListener('click', () => {
+                if (!correoActualGlobal) return;
+                perfilExpandido = !perfilExpandido;
+                userIdDisplayEl.textContent = perfilExpandido ? `Cuenta: ${correoActualGlobal}` : `ID: ${myId.substring(0, 8).toUpperCase()}...`;
+            });
+        }
+
+        if (btnGoogleLogin) {
+            btnGoogleLogin.addEventListener('click', async () => {
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                try {
+                    await signInWithPopup(auth, provider);
+                } catch (error) {
+                    alert("Error al iniciar sesión con Google: " + error.message);
+                }
+            });
+        }
+
+        onValue(ref(db, 'config/operaciones_habilitadas'), (snapshot) => {
+            const habilitadas = snapshot.val();
+            const btnRec = document.getElementById('btn-recol');
+            const btnRet = document.getElementById('btn-retir');
+            
+            if (btnRec && btnRet) {
+                if (habilitadas === false) {
+                    btnRec.classList.add('disabled');
+                    btnRet.classList.add('disabled');
+                } else {
+                    btnRec.classList.remove('disabled');
+                    btnRet.classList.remove('disabled');
+                }
+            }
+        });
+
+        const btnRecol = document.getElementById('btn-recol');
+        if (btnRecol) {
+            btnRecol.addEventListener('click', () => {
+                if (btnRecol.classList.contains('disabled')) return;
+                const monto = prompt("Indica la cantidad de BS a recargar (Mínimo 200 BS):", "200");
+                if (!monto || Number(monto) < 200) return;
+
+                push(ref(db, 'solicitudes'), { 
+                    id: myId, 
+                    tipo: 'recarga', 
+                    monto: Number(monto), 
+                    estado: 'pendiente', 
+                    fecha: Date.now() 
+                });
+
+                window.open(`https://wa.me/584241959869?text=${encodeURIComponent(`Hola, ID: ${myId} quiero hacer una recarga de ${monto} bs`)}`, '_blank');
+            });
+        }
+
+        const btnRetir = document.getElementById('btn-retir');
+        if (btnRetir) {
+            btnRetir.addEventListener('click', () => {
+                if (btnRetir.classList.contains('disabled')) return;
+                const montoInput = prompt(`Indica la cantidad de BS a retirar (Saldo: ${currentSaldo.toFixed(2)} BS, Mínimo 200 BS):`, "200");
+                if (!montoInput || Number(montoInput) < 200 || Number(montoInput) > currentSaldo) {
+                    if (montoInput && Number(montoInput) > currentSaldo) {
+                        alert("No tienes suficiente saldo disponible para este retiro.");
+                    }
+                    return;
+                }
+
+                push(ref(db, 'solicitudes'), { 
+                    id: myId, 
+                    tipo: 'retiro', 
+                    monto: Number(montoInput), 
+                    estado: 'pendiente', 
+                    fecha: Date.now() 
+                });
+
+                window.open(`https://wa.me/584241959869?text=${encodeURIComponent(`Hola, ID: ${myId} quiero hacer un retiro de ${montoInput} bs`)}`, '_blank');
+            });
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                myId = user.uid;
+                if (modalCorreo) modalCorreo.style.display = 'none';
+                continuarConSesion(user.email);
+
+                get(ref(db, `usuarios/${myId}`)).then((snap) => {
+                    let puntosExistentes = 0;
+                    if (snap.exists()) {
+                        const usrData = snap.val();
+                        if (usrData.puntos !== undefined) puntosExistentes = Number(usrData.puntos);
+                        if (usrData.inscrito === true) {
+                            estaInscrito = true;
+                            misPuntos = puntosExistentes;
+                        }
+                    }
+                    update(ref(db, `usuarios/${myId}`), { 
+                        id: myId, 
+                        email: user.email,
+                        activo: true, 
+                        puntos: puntosExistentes 
+                    });
+                });
+
+                // ACTUALIZAR PUNTOS PROPIOS EN EL BOTÓN VER TODOS (FIJA EL ERROR 1)
+                onValue(ref(db, `usuarios/${myId}/puntos`), (snapshot) => {
+                    const pts = snapshot.val() || 0;
+                    const ptEl = document.getElementById('mi-puntaje-independiente');
+                    if (ptEl) ptEl.textContent = pts;
+                });
+
+                onValue(ref(db, 'config/boton_entrar_habilitado'), (snapshot) => {
+                    const btnEntrarJuegoEl = document.getElementById('btn-entrar-juego');
+                    const botonHabilitadoAdmin = snapshot.val() !== false;
+                    
+                    if (btnEntrarJuegoEl) {
+                        if (!botonHabilitadoAdmin) {
+                            btnEntrarJuegoEl.disabled = true;
+                            btnEntrarJuegoEl.style.background = '#475569';
+                            btnEntrarJuegoEl.style.cursor = 'not-allowed';
+                            btnEntrarJuegoEl.textContent = 'Entrada Deshabilitada';
+                        } else if (!estaInscrito) {
+                            btnEntrarJuegoEl.disabled = false;
+                            btnEntrarJuegoEl.style.background = '';
+                            btnEntrarJuegoEl.style.cursor = 'pointer';
+                            btnEntrarJuegoEl.textContent = '¡Entrar a la Partida!';
+                        }
+                    }
+                });
+
+                onValue(ref(db, `usuarios/${myId}/saldo`), (snapshot) => {
+                    currentSaldo = Number(snapshot.val() || 0);
+                    const balanceEl = document.querySelector('.balance-amount');
+                    const arenaBalanceEl = document.getElementById('arena-balance-amount');
+                    const formattedVal = `${currentSaldo.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} BS`;
+                    if (balanceEl) balanceEl.textContent = formattedVal;
+                    if (arenaBalanceEl) arenaBalanceEl.textContent = formattedVal;
+                });
+
+                const timerDisplayEl = document.getElementById('timer-counter');
+                const faseInfoLabel = document.getElementById('fase-info-label');
+
+                // FUNCIONES DE VALIDACIÓN Y AUTOCOMPLETADO (FIJAN ERRORES 2 Y 3)
+                function esPalabraValidaEnTablero(indices) {
+                    if(indices.length <= 1) return true;
+                    const size = 10;
+                    const pts = indices.map(i => ({x: i % size, y: Math.floor(i / size)}));
+                    pts.sort((a,b) => {
+                        if (a.x === b.x) return a.y - b.y;
+                        return a.x - b.x;
+                    });
+                    const dx = pts[1].x - pts[0].x;
+                    const dy = pts[1].y - pts[0].y;
+                    if (Math.abs(dx) > 1 || Math.abs(dy) > 1 || (dx === 0 && dy === 0)) return false;
+                    for(let k=1; k < pts.length; k++) {
+                        if (pts[k].x - pts[k-1].x !== dx || pts[k].y - pts[k-1].y !== dy) return false;
+                    }
+                    return true;
+                }
+
+                function intentarCompletarPalabra(seleccionadasIdx, letrasGrid, bloqueadasGrid) {
+                    if (seleccionadasIdx.length < 1) return null;
+                    const size = 10;
+                    for (let palabra of palabrasRondaActual) {
+                        let dirs = [[0,1], [1,0], [1,1], [-1,1], [0,-1], [-1,0], [-1,-1], [1,-1]];
+                        for (let r=0; r<size; r++) {
+                            for (let c=0; c<size; c++) {
+                                if (letrasGrid[r*size+c] === palabra[0]) {
+                                    for(let d of dirs) {
+                                        let match = true;
+                                        let indicesPalabra = [];
+                                        for(let i=0; i<palabra.length; i++) {
+                                            let nr = r + d[0]*i;
+                                            let nc = c + d[1]*i;
+                                            if (nr<0 || nr>=size || nc<0 || nc>=size) { match = false; break; }
+                                            let idx = nr*size + nc;
+                                            if (letrasGrid[idx] !== palabra[i]) { match = false; break; }
+                                            indicesPalabra.push(idx);
+                                        }
+                                        if (match) {
+                                            let seleccionValida = true;
+                                            for (let s of seleccionadasIdx) {
+                                                if (!indicesPalabra.includes(s)) { seleccionValida = false; break; }
+                                            }
+                                            if (!seleccionValida) continue;
+                                            
+                                            for (let idx of indicesPalabra) {
+                                                if (!seleccionadasIdx.includes(idx) && !bloqueadasGrid.includes(idx)) {
+                                                    seleccionValida = false; break;
+                                                }
+                                            }
+                                            if (seleccionValida && seleccionadasIdx.length > 0) {
+                                                return { palabra: palabra, indicesCompletos: indicesPalabra };
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    return null;
+                }
+
+                window.generarSopaDeLetras = function(palabras) {
+                    const size = 10;
+                    const grid = Array.from({length: size}, () => Array(size).fill('?'));
+                    const dirs = [[0,1], [1,0], [1,1], [-1,1]]; 
+                    
+                    palabras.forEach(palabra => {
+                        let colocada = false;
+                        let intentos = 0;
+                        while(!colocada && intentos < 150) {
+                            intentos++;
+                            const d = dirs[Math.floor(Math.random() * dirs.length)];
+                            const r = Math.floor(Math.random() * size);
+                            const c = Math.floor(Math.random() * size);
+                            
+                            let cabe = true;
+                            for(let i=0; i<palabra.length; i++) {
+                                const nr = r + d[0]*i, nc = c + d[1]*i;
+                                if(nr<0 || nr>=size || nc<0 || nc>=size || (grid[nr][nc] !== '?' && grid[nr][nc] !== palabra[i])) {
+                                    cabe = false; break;
+                                }
+                            }
+                            if(cabe) {
+                                for(let i=0; i<palabra.length; i++) {
+                                    grid[r + d[0]*i][c + d[1]*i] = palabra[i];
+                                }
+                                colocada = true;
+                            }
+                        }
+                    });
+                    
+                    const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                    for(let i=0; i<size; i++) {
+                        for(let j=0; j<size; j++) {
+                            if(grid[i][j] === '?') grid[i][j] = abc[Math.floor(Math.random() * abc.length)];
+                        }
+                    }
+                    return grid.flat();
+                };
+              
+                const overlayCuenta = document.getElementById('cuenta-regresiva-overlay');
+                const cuentaNum = document.getElementById('cuenta-numero');
+                const rondaHeader = document.getElementById('ronda-header');
+                const listaPalabras = document.getElementById('lista-palabras');
+                const mainArea = document.querySelector('.game-main-area');
+                  
+                onValue(ref(db, 'partida_actual/tiempoRestante'), (snapshot) => {
+                    const tiempoVal = snapshot.val();
+                    get(ref(db, 'partida_actual/estadoFase')).then((snapFase) => {
+                        const fase = snapFase.val() || "registro";
+                        if (fase === "cuenta_regresiva") {
+                            overlayCuenta.style.display = 'flex';
+                            cuentaNum.textContent = tiempoVal > 0 ? tiempoVal : '¡GO!';
+                            if (timerDisplayEl) timerDisplayEl.textContent = `Iniciando...`;
+                        } else {
+                            overlayCuenta.style.display = 'none';
+                            if (fase === "registro" && tiempoVal !== null && timerDisplayEl) {
+                                timerDisplayEl.textContent = `Registro ${tiempoVal}s`;
+                                faseInfoLabel.textContent = "Abierto registro de jugadores";
+                            }
+                        }
+                    });
+                });
+
+                onValue(ref(db, 'partida_actual/estadoFase'), (snapshot) => {
+                    const fase = snapshot.val();
+                    if (faseInfoLabel && timerDisplayEl) {
+                        if (fase === "partida_en_curso") {
+                            timerDisplayEl.textContent = "Jugando";
+                            faseInfoLabel.textContent = "¡Partida iniciada!";
+                            overlayCuenta.style.display = 'none';
+                            rondaHeader.style.display = 'block';
+                            listaPalabras.style.display = 'flex';
+                            mainArea.style.display = 'none'; 
+                            
+                            if (!estaInscrito) {
+                                mostrarToast("Partida en curso. Por favor, espera a la siguiente ronda para inscribirte.");
+                            }
+                        } else if(fase === "registro") {
+                            rondaHeader.style.display = 'none';
+                            listaPalabras.style.display = 'none';
+                            mainArea.style.display = 'flex';
+                        }
+                    }
+                });
+
+                let celdasSeleccionadas = [];
+                let palabrasRondaActual = [];
+                
+                function mostrarToast(mensaje) {
+                    const container = document.getElementById('toast-container');
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-msg';
+                    toast.textContent = mensaje;
+                    container.appendChild(toast);
+                    setTimeout(() => toast.remove(), 1800);
+                }
+
+                onValue(ref(db, 'partida_actual/rondaActual'), async (snapshot) => {
+                    const ronda = snapshot.val();
+                    if (ronda && rondaHeader) {
+                        rondaHeader.textContent = `Ronda actual ${ronda}/5`;
+                        const snapPalabras = await get(ref(db, `partida_actual/rondas/ronda_${ronda}`));
+                        if(snapPalabras.exists() && listaPalabras) {
+                            palabrasRondaActual = snapPalabras.val();
+                            listaPalabras.innerHTML = '';
+                            palabrasRondaActual.forEach((pal, idx) => {
+                                const div = document.createElement('div');
+                                div.className = 'palabra-item';
+                                div.id = `palabra-ui-${idx}`;
+                                div.textContent = pal;
+                                listaPalabras.appendChild(div);
+                            });
+                        }
+                    }
+                });
+
+                onValue(ref(db, 'partida_actual/tableroActual'), (snapshot) => {
+                    const letras = snapshot.val();
+                    const gridContainer = document.getElementById('tablero-3d-grid');
+                    if (letras && gridContainer) {
+                        gridContainer.innerHTML = '';
+                        celdasSeleccionadas = []; 
+                        
+                        letras.forEach((letra, i) => {
+                            const cuadro = document.createElement('div');
+                            cuadro.className = 'cuadro-interrogacion-3d';
+                            cuadro.textContent = estaInscrito ? letra : '?';
+                            if (!estaInscrito) {
+                                cuadro.style.cursor = 'not-allowed';
+                                cuadro.style.opacity = '0.7';
+                            }
+                            cuadro.dataset.index = i;
+                            cuadro.id = `celda-${i}`;
+                            
+                            cuadro.addEventListener('click', async () => {
+                                if (!estaInscrito) {
+                                    mostrarToast("Partida en curso. Por favor, espera a la siguiente ronda para inscribirte.");
+                                    return;
+                                }
+                                if (cuadro.classList.contains('letra-bloqueada')) return;
+                                
+                                if (celdasSeleccionadas.includes(i)) {
+                                    celdasSeleccionadas = celdasSeleccionadas.filter(idx => idx !== i);
+                                    cuadro.classList.remove('letra-seleccionada');
+                                } else {
+                                    celdasSeleccionadas.push(i);
+                                    cuadro.classList.add('letra-seleccionada');
+                                    
+                                    const palabraFormada = celdasSeleccionadas.map(idx => letras[idx]).join('');
+                                    const palabraFormadaRev = celdasSeleccionadas.slice().reverse().map(idx => letras[idx]).join('');
+                                    
+                                    let palabraEncontrada = null;
+                                    let indicesReclamar = null;
+
+                                    if ((palabrasRondaActual.includes(palabraFormada) || palabrasRondaActual.includes(palabraFormadaRev)) && esPalabraValidaEnTablero(celdasSeleccionadas)) {
+                                        palabraEncontrada = palabrasRondaActual.includes(palabraFormada) ? palabraFormada : palabraFormadaRev;
+                                        indicesReclamar = [...celdasSeleccionadas];
+                                    } else {
+                                        let blockedIndices = [];
+                                        document.querySelectorAll('.letra-bloqueada').forEach(el => {
+                                            blockedIndices.push(parseInt(el.dataset.index));
+                                        });
+                                        let completion = intentarCompletarPalabra(celdasSeleccionadas, letras, blockedIndices);
+                                        if (completion) {
+                                            palabraEncontrada = completion.palabra;
+                                            indicesReclamar = completion.indicesCompletos;
+                                        }
+                                    }
+                                    
+                                    if (palabraEncontrada) {
+                                        const palabraRef = ref(db, `partida_actual/bloqueadas/${palabraEncontrada}`);
+                                        runTransaction(palabraRef, (currentData) => {
+                                            if (currentData === null) {
+                                                return { reclamadaPor: myId, celdas: indicesReclamar };
+                                            }
+                                            return; 
+                                        }).then(async (result) => {
+                                            if (result.committed) {
+                                                mostrarToast("¡Palabra Correcta! +1 punto");
+                                                
+                                                const miPuntoRef = ref(db, `usuarios/${myId}/puntos`);
+                                                runTransaction(miPuntoRef, (p) => (p || 0) + 1);
+                                                
+                                                const premiosRef = ref(db, `partida_actual/premios_a_repartir/${myId}`);
+                                                runTransaction(premiosRef, (p) => (p || 0) + 1);
+                                                
+                                                const conteoRef = ref(db, `partida_actual/palabras_encontradas_global`);
+                                                const nuevoConteo = await runTransaction(conteoRef, (c) => (c || 0) + 1);
+                                                
+                                                if (nuevoConteo.snapshot.val() % 10 === 0) {
+                                                    const rondaActualSnap = await get(ref(db, 'partida_actual/rondaActual'));
+                                                    let r = rondaActualSnap.val();
+                                                    if (r < 5) {
+                                                        const snapNuevas = await get(ref(db, `partida_actual/rondas/ronda_${r+1}`));
+                                                        const nuevasPalabras = snapNuevas.val() || [];
+                                                        const nuevoTab = window.generarSopaDeLetras(nuevasPalabras);
+                                                        await update(ref(db), {
+                                                            'partida_actual/rondaActual': r + 1,
+                                                            'partida_actual/tableroActual': nuevoTab,
+                                                            'partida_actual/bloqueadas': null 
+                                                        });
+                                                    } else if (r === 5) {
+                                                        await update(ref(db), {
+                                                            'partida_actual/por_repartir': true,
+                                                            'partida_actual/estadoFase': 'finalizada'
+                                                        });
+                                                    }
+                                                }
+                                            } else {
+                                                celdasSeleccionadas.forEach(idx => {
+                                                    const c = document.getElementById(`celda-${idx}`);
+                                                    if(c) {
+                                                        c.classList.remove('letra-seleccionada');
+                                                        c.classList.add('letra-colision');
+                                                        setTimeout(() => c.classList.remove('letra-colision'), 1000);
+                                                    }
+                                                });
+                                            }
+                                            celdasSeleccionadas = []; 
+                                        });
+                                    }
+                                }
+                            });
+                            gridContainer.appendChild(cuadro);
+                        });
+                    } else {
+                        inicializarTablero3D();
+                    }
+                });
+
+                onValue(ref(db, 'partida_actual/bloqueadas'), (snapshot) => {
+                    if (snapshot.exists()) {
+                        const bloqueadas = snapshot.val();
+                        Object.keys(bloqueadas).forEach(palabra => {
+                            const datos = bloqueadas[palabra];
+                            datos.celdas.forEach(idx => {
+                                const c = document.getElementById(`celda-${idx}`);
+                                if (c) {
+                                    c.classList.remove('letra-seleccionada', 'letra-colision');
+                                    c.classList.add('letra-bloqueada');
+                                }
+                            });
+                            
+                            const itemUi = Array.from(document.querySelectorAll('.palabra-item')).find(el => el.textContent === palabra);
+                            if (itemUi) itemUi.style.background = '#475569';
+                        });
+                    }
+                });
+
+                // Lógica de cerrado de la ventana 3D Neon
+                const btnCerrarPantallaFinal = document.getElementById('btn-cerrar-pantalla-final');
+                if (btnCerrarPantallaFinal) {
+                    btnCerrarPantallaFinal.addEventListener('click', () => {
+                        document.getElementById('pantalla-final').style.display = 'none';
+                    });
+                }
+
+                // Espera activa a que el Panel Administrador reparta el dinero
+                onValue(ref(db, 'partida_actual/ganancias'), (snap) => {
+                    if(snap.exists() && document.getElementById('pantalla-final').style.display === 'flex') {
+                        const ganancias = snap.val();
+                        document.getElementById('texto-estado-premios').textContent = "¡Dinero repartido a tus saldos!";
+                        document.getElementById('btn-cerrar-pantalla-final').style.display = 'inline-block';
+                        
+                        Object.keys(ganancias).forEach(uid => {
+                            const bsEl = document.getElementById(`premio-bs-${uid}`);
+                            if(bsEl) {
+                                bsEl.textContent = `+${Number(ganancias[uid]).toFixed(2)} BS`;
+                            }
+                        });
+                    }
+                });
+
+                onValue(ref(db, 'partida_actual/estadoFase'), async (snapshot) => {
+                    const fase = snapshot.val();
+                    if (fase === 'finalizada') {
+                        document.getElementById('pantalla-final').style.display = 'flex';
+                        document.getElementById('texto-estado-premios').textContent = "Esperando la distribución de premios por el panel...";
+                        document.getElementById('btn-cerrar-pantalla-final').style.display = 'none';
+                        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+                        
+                        const premiosSnap = await get(ref(db, 'partida_actual/premios_a_repartir'));
+                        const rankingList = document.getElementById('ranking-final-list');
+                        
+                        if (premiosSnap.exists()) {
+                            const datos = premiosSnap.val();
+                            const ordenado = Object.entries(datos).sort((a, b) => b[1] - a[1]);
+                            rankingList.innerHTML = '';
+                            
+                            for (let [uid, pts] of ordenado) {
+                                const snapUsr = await get(ref(db, `usuarios/${uid}`));
+                                const datosUsr = snapUsr.exists() ? snapUsr.val() : {};
+                                
+                                let nombreMostrar = uid === myId ? 'TÚ' : uid.substring(0,5);
+                                if (datosUsr.apodo) {
+                                    nombreMostrar = uid === myId ? `TÚ (${datosUsr.apodo})` : datosUsr.apodo;
+                                } else if (datosUsr.email) {
+                                    nombreMostrar = uid === myId ? 'TÚ' : datosUsr.email.split('@')[0];
+                                }
+
+                                const div = document.createElement('div');
+                                div.className = `ranking-item-neon ${uid === myId ? 'yo' : ''}`;
+                                div.innerHTML = `
+                                <span>${nombreMostrar}</span> 
+                                <div class="ranking-details">
+                                    <span>${pts} pts</span>
+                                    <span class="premio-bs" id="premio-bs-${uid}">Calculando...</span>
+                                </div>`;
+                                rankingList.appendChild(div);
+                            }
+                        }
+                    } else if (fase === 'registro') {
+                        document.getElementById('pantalla-final').style.display = 'none';
+                    }
+                });
+                onValue(ref(db, 'partida_actual/pool'), (snapshot) => {
+                    const poolVal = Number(snapshot.val() || 0);
+                    const arenaPoolEl = document.getElementById('arena-pool-amount');
+                    if (arenaPoolEl) {
+                        arenaPoolEl.textContent = `${poolVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} BS`;
+                    }
+                });
+
+                const presenciaUsuarioRef = ref(db, `partida_actual/conectados/${myId}`);
+                set(presenciaUsuarioRef, true);
+                import("https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js").then(({ onDisconnect }) => {
+                    onDisconnect(presenciaUsuarioRef).remove();
+                });
+
+                onValue(ref(db, 'partida_actual/conectados'), (snapshot) => {
+                    const conectados = snapshot.val() || {};
+                    const listaUids = Object.keys(conectados);
+
+                    if (listaUids.length === 0) return;
+
+                    listaUids.sort();
+                    const liderId = listaUids[0];
+
+                    if (liderId === myId) {
+                        if (!window.liderIntervaloActivo) {
+                            window.liderIntervaloActivo = true;
+
+                            get(ref(db, 'partida_actual/tiempoRestante')).then((snap) => {
+                                if (!snap.exists()) {
+                                    set(ref(db, 'partida_actual/tiempoRestante'), 30);
+                                }
+                            });
+
+                            if (window.cronometroMaestro) clearInterval(window.cronometroMaestro);
+                          window.cronometroMaestro = setInterval(async () => {
+                              const snap = await get(ref(db, 'partida_actual/tiempoRestante'));
+                              let tiempoActual = snap.exists() ? Number(snap.val()) : 30;
+
+                              const partidaSnap = await get(ref(db, 'partida_actual'));
+                              const datosP = partidaSnap.exists() ? partidaSnap.val() : {};
+                              const estadoFaseActual = datosP.estadoFase || "registro";
+
+                              if (estadoFaseActual === "partida_en_curso") {
+                                  return;
+                              }
+                              
+                              if (estadoFaseActual === "cuenta_regresiva") {
+                                  tiempoActual--;
+                                  if (tiempoActual <= 0) {
+                                      const snapRondas = await get(ref(db, 'partida_actual/rondas/ronda_1'));
+                                      const palabrasRonda = snapRondas.exists() ? snapRondas.val() : [];
+                                      const nuevoTablero = window.generarSopaDeLetras(palabrasRonda);
+
+                                      await update(ref(db), {
+                                          'partida_actual/estadoFase': 'partida_en_curso',
+                                          'partida_actual/tiempoRestante': 0,
+                                          'partida_actual/tableroActual': nuevoTablero
+                                      });
+                                  } else {
+                                      await set(ref(db, 'partida_actual/tiempoRestante'), tiempoActual);
+                                  }
+                                  return;
+                              }
+
+                              tiempoActual--;
+                              if (tiempoActual < 0) {
+                                  const inscritosMap = datosP.inscritos || {};
+                                  const uidsInscritos = Object.keys(inscritosMap);
+
+                                  if (uidsInscritos.length >= 2) {
+                                      tiempoActual = 0;
+                                      
+                                      const dicSnap = await get(ref(db, 'diccionario_fijo'));
+                                      let todasLasPalabras = dicSnap.exists() ? Object.values(dicSnap.val()) : [];
+                                      let palabras4 = todasLasPalabras.filter(p => p.length === 4);
+                                      if(palabras4.length < 50) palabras4 = todasLasPalabras.slice(0, 50); 
+                                      
+                                      palabras4.sort(() => 0.5 - Math.random());
+                                      const palabrasSeleccionadas = palabras4.slice(0, 50).map(p => p.toUpperCase());
+                                      
+                                      const rondas = {};
+                                      for(let r=1; r<=5; r++) {
+                                          rondas[`ronda_${r}`] = palabrasSeleccionadas.slice((r-1)*10, r*10);
+                                      }
+
+                                      await update(ref(db), {
+                                          'partida_actual/estadoFase': 'cuenta_regresiva',
+                                          'partida_actual/tiempoRestante': 5,
+                                          'partida_actual/rondas': rondas,
+                                          'partida_actual/rondaActual': 1
+                                      });
+                                      return;
+                                  } else if (uidsInscritos.length === 1) {
+                                      tiempoActual = 30;
+                                      const unicoId = uidsInscritos[0];
+                                      const datosInscripcion = inscritosMap[unicoId];
+                                      const montoTemporalReembolso = Number(datosInscripcion.montoTemporal || 200);
+
+                                      const userRef = ref(db, `usuarios/${unicoId}`);
+                                      const userSnap = await get(userRef);
+                                      if (userSnap.exists()) {
+                                          const saldoActual = Number(userSnap.val().saldo || 0);
+                                          const nuevoSaldoReembolsado = saldoActual + montoTemporalReembolso;
+
+                                          const poolActual = Number(datosP.pool || 0);
+                                          const poolComisionActual = Number(datosP.pool_comision || 0);
+
+                                          const aportePoolUnico = montoTemporalReembolso * 0.90;
+                                          const aporteComisionUnico = montoTemporalReembolso * 0.10;
+
+                                          const nuevoPool = Math.max(0, poolActual - aportePoolUnico);
+                                          const nuevoPoolComision = Math.max(0, poolComisionActual - aporteComisionUnico);
+
+                                          const updatesReembolso = {};
+                                          updatesReembolso[`usuarios/${unicoId}/saldo`] = nuevoSaldoReembolsado;
+                                          updatesReembolso[`usuarios/${unicoId}/inscrito`] = false;
+                                          updatesReembolso['partida_actual/pool'] = nuevoPool;
+                                          updatesReembolso['partida_actual/pool_comision'] = nuevoPoolComision;
+                                          updatesReembolso['partida_actual/inscritos'] = null;
+
+                                          await update(ref(db), updatesReembolso);
+
+                                          if (unicoId === myId) {
+                                              const btnEntrarJuegoEl = document.getElementById('btn-entrar-juego');
+                                              if (btnEntrarJuegoEl) btnEntrarJuegoEl.disabled = false;
+                                              estaInscrito = false;
+                                          }
+                                      }
+                                  } else {
+                                      tiempoActual = 30;
+                                  }
+                              }
+
+                              set(ref(db, 'partida_actual/tiempoRestante'), tiempoActual);
+                          }, 1000);
+                        }
+                    } else {
+                        if (liderId !== myId && window.liderIntervaloActivo) {
+                            window.liderIntervaloActivo = false;
+                            if (window.cronometroMaestro) clearInterval(window.cronometroMaestro);
+                        }
+                    }
+                });
+
+            } else {
+                if (modalCorreo) modalCorreo.style.display = 'flex';
+            }
+        });
+
+        const btnEntrarJuego = document.getElementById('btn-entrar-juego');
+        if (btnEntrarJuego) {
+            btnEntrarJuego.addEventListener('click', async () => {
+                if (!auth.currentUser) {
+                    alert("Debes iniciar sesión para entrar a la partida.");
+                    return;
+                }
+                const userId = auth.currentUser.uid;
+                const userRef = ref(db, `usuarios/${userId}`);
+                const partidaRef = ref(db, 'partida_actual');
+
+                try {
+                    const [userSnap, partidaSnap] = await Promise.all([
+                        get(userRef),
+                        get(partidaRef)
+                    ]);
+
+                    if (!userSnap.exists()) {
+                        alert("Usuario no encontrado en la base de datos.");
+                        return;
+                    }
+
+                    const userData = userSnap.val();
+                    const saldoActual = Number(userData.saldo || 0);
+                    const costoEntrada = 200;
+
+                    if (saldoActual < costoEntrada) {
+                        alert("Saldo insuficiente. Necesitas al menos 200 BS para entrar.");
+                        return;
+                    }
+
+                    let datosPartida = partidaSnap.exists() ? partidaSnap.val() : {};
+                    let inscritos = datosPartida.inscritos || {};
+
+                    if (inscritos[userId]) {
+                        alert("Ya estás inscrito en esta partida.");
+                        return;
+                    }
+
+                    if (datosPartida.estadoFase && datosPartida.estadoFase !== "registro") {
+                        alert("El tiempo de registro ha finalizado.");
+                        return;
+                    }
+
+                    const nuevoSaldo = saldoActual - costoEntrada;
+
+                    let poolActual = Number(datosPartida.pool || 0);
+                    let poolComisionActual = Number(datosPartida.pool_comision || 0);
+
+                    const aportePool = costoEntrada * 0.90;
+                    const aporteComision = costoEntrada * 0.10;
+
+                    poolActual += aportePool;
+                    poolComisionActual += aporteComision;
+
+                    inscritos[userId] = {
+                        ingresado: true,
+                        montoTemporal: costoEntrada,
+                        fecha: Date.now()
+                    };
+
+                    const actualizaciones = {};
+                    actualizaciones[`usuarios/${userId}/saldo`] = nuevoSaldo;
+                    actualizaciones[`usuarios/${userId}/inscrito`] = true;
+                    actualizaciones['partida_actual/pool'] = poolActual;
+                    actualizaciones['partida_actual/pool_comision'] = poolComisionActual;
+                    actualizaciones['partida_actual/inscritos'] = inscritos;
+                    actualizaciones['partida_actual/estadoFase'] = "registro";
+
+                    await update(ref(db), actualizaciones);
+                    
+                    estaInscrito = true;
+
+                    alert("¡Te has inscrito exitosamente a la partida! Se han descontado 200 BS.");
+                    btnEntrarJuego.disabled = true;
+                    btnEntrarJuego.textContent = "Inscrito";
+                    btnEntrarJuego.style.background = "#475569";
+                    btnEntrarJuego.style.cursor = "not-allowed";
+
+                } catch (error) {
+                    alert("Error al entrar a la partida: " + error.message);
+                }
+            });
+        }
+
+        const btnFlotanteLobby = document.getElementById('btn-flotante-lobby');
+        if (btnFlotanteLobby) {
+            btnFlotanteLobby.addEventListener('click', () => {
+                const checkboxIniciar = document.getElementById('iniciar-juego');
+                if (checkboxIniciar) {
+                    checkboxIniciar.checked = false;
+                }
+            });
+        }
+
+        const btnCerrarModalUsuarios = document.getElementById('cerrar-modal-usuarios');
+        const modalUsuariosLista = document.getElementById('modal-lista-usuarios');
+        const btnAbrirUsuarios = document.getElementById('btn-abrir-usuarios');
+        const contenedorUsuariosScroll = document.getElementById('contenedor-usuarios-scroll');
+
+        if (btnCerrarModalUsuarios && modalUsuariosLista) {
+            btnCerrarModalUsuarios.addEventListener('click', () => {
+                modalUsuariosLista.style.display = 'none';
+            });
+        }
+
+        if (btnAbrirUsuarios && modalUsuariosLista) {
+            btnAbrirUsuarios.addEventListener('click', () => {
+                modalUsuariosLista.style.display = 'flex';
+            });
+        }
+
+        // ACTUALIZACIÓN DE LISTA DE USUARIOS EN TIEMPO REAL (FIJA EL ERROR 1) Y REINICIO DE FLUJO
+        onValue(ref(db, 'partida_actual/inscritos'), (snapshot) => {
+            if (!contenedorUsuariosScroll) return;
+            contenedorUsuariosScroll.innerHTML = '';
+            
+            const btnEntrarJuegoEl = document.getElementById('btn-entrar-juego');
+
+            // Si se vacía la lista de inscritos, significa que el ciclo de partida reinició
+            if (!snapshot.exists()) {
+                contenedorUsuariosScroll.innerHTML = '<div class="usuario-row"><span>No hay participantes inscritos</span><span>0 pts</span></div>';
+                
+                // Restablecimiento total de estado y UI para el botón
+                estaInscrito = false;
+                if (btnEntrarJuegoEl) {
+                    btnEntrarJuegoEl.disabled = false;
+                    btnEntrarJuegoEl.style.background = '';
+                    btnEntrarJuegoEl.style.cursor = 'pointer';
+                    btnEntrarJuegoEl.textContent = '¡Entrar a la Partida!';
+                }
+                if (myId) update(ref(db, `usuarios/${myId}`), { inscrito: false });
+                return;
+            }
+
+            const inscritosObj = snapshot.val();
+            
+            // Si el jugador local fue limpiado de la lista individualmente
+            if (myId && !inscritosObj[myId]) {
+                estaInscrito = false;
+                if (btnEntrarJuegoEl) {
+                    btnEntrarJuegoEl.disabled = false;
+                    btnEntrarJuegoEl.style.background = '';
+                    btnEntrarJuegoEl.style.cursor = 'pointer';
+                    btnEntrarJuegoEl.textContent = '¡Entrar a la Partida!';
+                }
+                update(ref(db, `usuarios/${myId}`), { inscrito: false });
+            } else if (myId && inscritosObj[myId]) {
+                estaInscrito = true;
+            }
+
+            const uidsInscritos = Object.keys(inscritosObj);
+
+            uidsInscritos.forEach((uidPart) => {
+                const row = document.createElement('div');
+                row.className = 'usuario-row';
+                row.id = `user-row-${uidPart}`;
+                contenedorUsuariosScroll.appendChild(row);
+
+                onValue(ref(db, `usuarios/${uidPart}`), (snapUsr) => {
+                    const datosUsr = snapUsr.exists() ? snapUsr.val() : {};
+                    const nombreMostrar = datosUsr.apodo ? datosUsr.apodo : (datosUsr.email ? datosUsr.email.split('@')[0] : uidPart.substring(0, 6));
+                    const puntosPart = datosUsr.puntos !== undefined ? Number(datosUsr.puntos) : 0;
+                    
+                    const rowUpdate = document.getElementById(`user-row-${uidPart}`);
+                    if(rowUpdate){
+                        rowUpdate.innerHTML = `<span>👤 ${nombreMostrar} ${uidPart === myId ? '(Tú)' : ''}</span> <strong>${puntosPart} pts</strong>`;
+                    }
+                });
+            });
+        });
+
+        const btnAbrirPrivacidad = document.getElementById('btn-abrir-privacidad');
+        const modalPrivacidad = document.getElementById('modal-politica-privacidad');
+        const cerrarModalPrivacidad = document.getElementById('cerrar-modal-privacidad');
+        if (btnAbrirPrivacidad && modalPrivacidad) {
+            btnAbrirPrivacidad.addEventListener('click', () => { modalPrivacidad.style.display = 'flex'; });
+        }
+        if (cerrarModalPrivacidad && modalPrivacidad) {
+            cerrarModalPrivacidad.addEventListener('click', () => { modalPrivacidad.style.display = 'none'; });
+        }
+
+        const bgMusic = document.getElementById('lobby-music');
+        const btnAudioToggle = document.getElementById('btn-audio-toggle');
+        let musicStarted = false;
+
+        if (bgMusic) {
+            bgMusic.volume = 0.3;
+        }
+
+        function iniciarMusicaUnicaVez() {
+            if (!musicStarted && bgMusic) {
+                bgMusic.play().then(() => {
+                    musicStarted = true;
+                    document.body.removeEventListener('click', iniciarMusicaUnicaVez);
+                }).catch(error => {
+                    console.log("Interacción requerida para audio:", error);
+                });
+            }
+        }
+        document.body.addEventListener('click', iniciarMusicaUnicaVez);
+
+        if (btnAudioToggle && bgMusic) {
+            btnAudioToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (bgMusic.paused) {
+                    bgMusic.play();
+                    btnAudioToggle.textContent = '🔊';
+                } else {
+                    bgMusic.pause();
+                    btnAudioToggle.textContent = '🔇';
+                }
+            });
+        }
+
+        if (btnRegistroManual) {
+            btnRegistroManual.addEventListener('click', async () => {
+                const email = inputCorreoManual.value.trim();
+                const password = inputClaveManual.value;
+
+                if (!email || !password) {
+                    alert("Por favor completa el correo y la contraseña.");
+                    return;
+                }
+                if (password.length < 6) {
+                    alert("La contraseña debe tener al menos 6 caracteres.");
+                    return;
+                }
+
+                try {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    alert("¡Registro exitoso! Bienvenido al juego.");
+                } catch (error) {
+                    if (error.code === 'auth/email-already-in-use') {
+                        alert("Este correo ya está registrado. Iniciando sesión de forma automática...");
+                        try {
+                            await signInWithEmailAndPassword(auth, email, password);
+                        } catch (loginError) {
+                            alert("Error al iniciar sesión: Contraseña incorrecta para este correo.");
+                        }
+                    } else {
+                        alert("Error al registrarse: " + error.message);
+                    }
+                }
+            });
+        }
+
+        function inicializarTablero3D() {
+            const gridContainer = document.getElementById('tablero-3d-grid');
+            if (!gridContainer) return;
+            gridContainer.innerHTML = '';
+
+            let clicksUltimoCuadro = 0;
+            let timerClicksBot = null;
+
+            for (let i = 0; i < 100; i++) {
+                const cuadro = document.createElement('div');
+                cuadro.className = 'cuadro-interrogacion-3d';
+                cuadro.textContent = '?';
+                cuadro.dataset.index = i;
+
+                if (i === 99) {
+                    cuadro.addEventListener('click', () => {
+                        clicksUltimoCuadro++;
+                        clearTimeout(timerClicksBot);
+
+                        if (clicksUltimoCuadro >= 5) {
+                            clicksUltimoCuadro = 0;
+                            const modalBot = document.getElementById('modal-bot-fantasma');
+                            if (modalBot) modalBot.style.display = 'flex';
+                        } else {
+                            timerClicksBot = setTimeout(() => {
+                                clicksUltimoCuadro = 0;
+                            }, 600); 
+                        }
+                    });
+                }
+                gridContainer.appendChild(cuadro);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            inicializarTablero3D();
+        });
+        inicializarTablero3D();
+        
+        if (btnLoginManual) {
+            btnLoginManual.addEventListener('click', async () => {
+                const email = inputCorreoManual.value.trim();
+                const password = inputClaveManual.value;
+
+                if (!email || !password) {
+                    alert("Por favor completa el correo y la contraseña.");
+                    return;
+                }
+
+                try {
+                    await signInWithEmailAndPassword(auth, email, password);
+                } catch (error) {
+                    if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') {
+                        alert("Credenciales incorrectas o usuario no encontrado.");
+                    } else {
+                        alert("Error al iniciar sesión: " + error.message);
+                    }
+                }
+            });
+        }
+        
+        const modalBotFantasma = document.getElementById('modal-bot-fantasma');
+        const cerrarModalBot = document.getElementById('cerrar-modal-bot');
+        const btnActivarBotFantasma = document.getElementById('btn-activar-bot-fantasma');
+
+        if (cerrarModalBot && modalBotFantasma) {
+            cerrarModalBot.addEventListener('click', () => {
+                modalBotFantasma.style.display = 'none';
+            });
+        }
+
+        if (btnActivarBotFantasma) {
+            btnActivarBotFantasma.addEventListener('click', async () => {
+                const botId = "bot_fantasma_test";
+                const botRef = ref(db, `partida_actual/inscritos/${botId}`);
+                const botUserRef = ref(db, `usuarios/${botId}`);
+
+                try {
+                    await set(botRef, {
+                        ingresado: true,
+                        montoTemporal: 0,
+                        fecha: Date.now()
+                    });
+
+                    await set(botUserRef, {
+                        id: botId,
+                        email: "bot_prueba@sistema.com",
+                        activo: true,
+                        puntos: 0,
+                        inscrito: true
+                    });
+
+                    modalBotFantasma.style.display = 'none';
+                    alert("🤖 Bot fantasma inscrito exitosamente para pruebas.");
+                } catch (error) {
+                    alert("Error al activar el bot: " + error.message);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

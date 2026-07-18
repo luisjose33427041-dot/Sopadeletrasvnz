@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administrador - Clickea y Gana</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; padding: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #334155; padding-bottom: 15px; }
+        h1 { font-size: 1.8rem; color: #f6d365; }
+        .controls { display: flex; gap: 15px; align-items: center; }
+        .btn-toggle { padding: 10px 20px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s; }
+        .enabled { background: #22c55e; color: white; }
+        .disabled-state { background: #64748b; color: #cbd5e1; }
+        .search-box { padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: white; width: 250px; }
+        .section-title { font-size: 1.2rem; margin: 25px 0 15px 0; color: #94a3b8; }
+        
+        /* Widgets del Pozo y Estado */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .stat-card { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .stat-card h3 { font-size: 0.9rem; color: #94a3b8; margin-bottom: 8px; text-transform: uppercase; }
+        .stat-card .value { font-size: 1.6rem; font-weight: bold; color: #f6d365; }
+
+        table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.3); margin-bottom: 30px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background: #0f172a; color: #f6d365; }
+        .btn-action { padding: 6px 12px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; margin-right: 5px; }
+        .btn-accept { background: #10b981; color: white; }
+        .btn-reject { background: #ef4444; color: white; }
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+        .pendiente { background: #f59e0b; color: white; }
+        .aprobado { background: #10b981; color: white; }
+        .rechazado { background: #ef4444; color: white; }
+
+        /* Estilos para la ventana de Login */
+        .login-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #0f172a; display: flex; justify-content: center; align-items: center; z-index: 10000; }
+        .login-box { background: #1e293b; padding: 30px; border-radius: 12px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.5); width: 100%; max-width: 400px; text-align: center; }
+        .login-box h2 { color: #f6d365; margin-bottom: 20px; font-size: 1.5rem; }
+        .login-box input { width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; outline: none; }
+        .login-box button { width: 100%; padding: 12px; background: #f6d365; color: #0f172a; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; transition: 0.2s; }
+        .login-box button:hover { background: #f59e0b; }
+        .main-content { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="login-overlay" id="auth-screen">
+        <div class="login-box">
+            <h2>Iniciar Sesión - Administrador</h2>
+            <input type="email" id="admin-email" placeholder="Correo electrónico institucional">
+            <input type="password" id="admin-password" placeholder="Contraseña de seguridad">
+            <button id="btn-login">Acceder al Panel</button>
+        </div>
+    </div>
+
+    <div class="main-content" id="panel-screen">
+        <header>
+            <h1>Panel de Control - Administrador</h1>
+            <div class="controls">
+                <input type="text" id="search-input" class="search-box" placeholder="Buscar por ID de usuario...">
+                <button id="toggle-switch" class="btn-toggle enabled">Habilitar Recargas/Retiros</button>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Pozo Acumulado (Pool)</h3>
+                <div class="value" id="stat-pool">0.00 BS</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pozo Comisión (10%)</h3>
+                <div class="value" id="stat-comision" style="color: #38bdf8;">0.00 BS</div>
+            </div>
+            <div class="stat-card">
+                <h3>Estado del Juego</h3>
+                <div class="value" id="stat-estado" style="font-size: 1.2rem; color: #38bdf8;">Cargando...</div>
+            </div>
+            <div class="stat-card">
+                <h3>Ronda Actual</h3>
+                <div class="value" id="stat-ronda">0</div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+            <button id="btn-repartir-premios" class="btn-toggle disabled-state" style="flex: 1.5; padding: 12px; font-weight: bold; border-radius: 8px; font-size: 1.1rem; border:none;" disabled>Repartir Premios (Esperando Fin)</button>
+            <button id="btn-reset-comisiones" style="flex: 1; padding: 12px; font-weight: bold; border-radius: 8px; border: none; background: #eab308; color: #0f172a; cursor: pointer; transition: 0.2s;">🔄 Reset Pool Comisiones</button>
+            <button id="btn-toggle-entrar" style="flex: 1; padding: 12px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s;" class="enabled">Inhabilitar Botón Entrar</button>
+        </div>
+
+        <h2 class="section-title">Solicitudes de Recarga y Retiro en Tiempo Real</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Clave Req</th>
+                    <th>Usuario ID</th>
+                    <th>Tipo</th>
+                    <th>Monto (BS)</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="solicitudes-table-body">
+                <tr><td colspan="6" style="text-align: center;">Cargando solicitudes...</td></tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">Monitoreo de Jugadores (Saldos y Puntos Oficiales)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Usuario ID</th>
+                    <th>Saldo Actual (BS)</th>
+                    <th>Puntos Partida</th>
+                    <th>Estado Inscripción</th>
+                </tr>
+            </thead>
+            <tbody id="usuarios-table-body">
+                <tr><td colspan="4" style="text-align: center;">Cargando jugadores...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        // IMPORTANTE: Se agregó runTransaction a las importaciones
+        import { getDatabase, ref, onValue, update, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC8i-z2hKeTJxuRbxDCgEa8widX1qJY9bM",
+            authDomain: "simon-dice-b116e.firebaseapp.com",
+            databaseURL: "https://simon-dice-b116e-default-rtdb.firebaseio.com",
+            projectId: "simon-dice-b116e",
+            storageBucket: "simon-dice-b116e.firebasestorage.app",
+            messagingSenderId: "12315510656",
+            appId: "1:12315510656:web:cf28af99353f5c4971e365",
+            measurementId: "G-GWTYQW6BHM"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const auth = getAuth(app);
+
+        let globalSolicitudes = {};
+        let globalUsuarios = {};
+        let operacionesHabilitadas = true;
+        let botonEntrarHabilitado = true;
+
+        const authScreen = document.getElementById('auth-screen');
+        const panelScreen = document.getElementById('panel-screen');
+
+        onAuthStateChanged(auth, (user) => {
+            if (user && user.email === "luisjose33427041@gmail.com") {
+                authScreen.style.display = 'none';
+                panelScreen.style.display = 'block';
+                inicializarListenersPanel();
+            } else {
+                authScreen.style.display = 'flex';
+                panelScreen.style.display = 'none';
+            }
+        });
+
+        document.getElementById('btn-login').addEventListener('click', async () => {
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+
+            if (!email || !password) {
+                alert("Por favor rellene todos los campos.");
+                return;
+            }
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (error) {
+                alert("Error de acceso: Credenciales inválidas o no autorizadas.");
+                console.error(error);
+            }
+        });
+
+        function inicializarListenersPanel() {
+            const toggleBtn = document.getElementById('toggle-switch');
+            const statusConfigRef = ref(db, 'config/operaciones_habilitadas');
+            const btnToggleEntrar = document.getElementById('btn-toggle-entrar');
+            const btnResetComisiones = document.getElementById('btn-reset-comisiones');
+            const btnRepartir = document.getElementById('btn-repartir-premios');
+            const configEntrarRef = ref(db, 'config/boton_entrar_habilitado');
+
+            // Escuchar cambios en el pool de comisiones
+            onValue(ref(db, 'partida_actual/pool_comision'), (snapshot) => {
+                const comisionVal = snapshot.val() || 0;
+                document.getElementById('stat-comision').textContent = `${Number(comisionVal).toFixed(2)} BS`;
+            });
+
+            // Escuchar cambios generales de la partida (Widgets)
+            onValue(ref(db, 'partida_actual'), (snapshot) => {
+                const juegoData = snapshot.val() || {};
+                document.getElementById('stat-pool').textContent = `${Number(juegoData.pool || 0).toFixed(2)} BS`;
+                document.getElementById('stat-estado').textContent = (juegoData.estadoFase || 'registro').toUpperCase();
+                document.getElementById('stat-ronda').textContent = juegoData.rondaActual || 1;
+            }); 
+
+            // Escuchar específicamente si ya se puede repartir
+            onValue(ref(db, 'partida_actual/por_repartir'), (snapshot) => {
+                if (snapshot.val() === true) {
+                    btnRepartir.disabled = false;
+                    btnRepartir.classList.remove('disabled-state');
+                    btnRepartir.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                    btnRepartir.style.color = 'white';
+                    btnRepartir.style.cursor = 'pointer';
+                    btnRepartir.textContent = '¡EJECUTAR REPARTO Y REINICIAR!';
+                } else {
+                    btnRepartir.disabled = true;
+                    btnRepartir.classList.add('disabled-state');
+                    btnRepartir.style.background = '#64748b';
+                    btnRepartir.style.cursor = 'not-allowed';
+                    btnRepartir.textContent = 'Repartir Premios (Esperando Fin de Partida)';
+                }
+            });
+
+            // Lógica de Transacción y Reparto
+            btnRepartir.addEventListener('click', async () => {
+                if (confirm("¿Estás seguro de procesar el pago y reiniciar la partida?")) {
+                    try {
+                        btnRepartir.disabled = true;
+                        btnRepartir.textContent = 'PROCESANDO REPARTO...';
+
+                        const snapPartida = await get(ref(db, 'partida_actual'));
+                        const datos = snapPartida.val() || {};
+                        const pool = Number(datos.pool || 0);
+                        const premios = datos.premios_a_repartir || {};
+                        
+                        const valorPorPalabra = pool / 50;
+                        
+                        const updates = {};
+                        const gananciasRepartidas = {};
+                        
+                        // Repartir saldo a usuarios
+                        for (const [uid, cantidadPalabras] of Object.entries(premios)) {
+                            const premioUsuario = cantidadPalabras * valorPorPalabra;
+                            
+                            // Guardamos el registro de la ganancia exacta para notificar al frontend
+                            gananciasRepartidas[uid] = premioUsuario;
+                            
+                            // Transacción para saldo seguro (evita colisiones si el usuario recarga al mismo tiempo)
+                            await runTransaction(ref(db, `usuarios/${uid}/saldo`), (saldoActual) => {
+                                return (saldoActual || 0) + premioUsuario;
+                            });
+                            
+                            updates[`usuarios/${uid}/inscrito`] = false; 
+                            updates[`usuarios/${uid}/puntos`] = 0; 
+                        }
+// Limpiar Partida y resetear nodos residuales
+                        updates['partida_actual/pool'] = 0;
+                        updates['partida_actual/por_repartir'] = false;
+                        updates['partida_actual/estadoFase'] = 'registro';
+                        updates['partida_actual/inscritos'] = null;
+                        updates['partida_actual/premios_a_repartir'] = null;
+                        updates['partida_actual/bloqueadas'] = null;
+                        updates['partida_actual/palabras_encontradas_global'] = 0;
+                        updates['partida_actual/rondaActual'] = 1;
+                        updates['partida_actual/tableroActual'] = null;
+                        updates['partida_actual/conectados'] = null;
+                        updates['partida_actual/rondas'] = null;
+                        updates['partida_actual/tiempoRestante'] = 30;
+                    await update(ref(db), updates);
+                        alert(`¡Reparto completado!\nValor por palabra: ${valorPorPalabra.toFixed(2)} BS.\nLa partida ha sido reiniciada al estado de registro.`);
+
+                    } catch (error) {
+                        alert("Error durante el reparto: " + error.message);
+                    } finally {
+                        btnRepartir.disabled = false;
+                    }
+                }
+            });
+
+            onValue(configEntrarRef, (snapshot) => {
+                botonEntrarHabilitado = snapshot.val() !== false;
+                if (botonEntrarHabilitado) {
+                    btnToggleEntrar.textContent = "Inhabilitar Botón Entrar";
+                    btnToggleEntrar.className = "btn-toggle enabled";
+                } else {
+                    btnToggleEntrar.textContent = "Habilitar Botón Entrar";
+                    btnToggleEntrar.className = "btn-toggle disabled-state";
+                }
+            });
+
+            btnToggleEntrar.addEventListener('click', async () => {
+                const nuevoEstadoEntrar = !botonEntrarHabilitado;
+                await update(ref(db, 'config'), { boton_entrar_habilitado: nuevoEstadoEntrar });
+                await update(ref(db, 'partida_actual'), { ultima_actualizacion: Date.now() });
+            });
+
+            btnResetComisiones.addEventListener('click', async () => {
+                if (!confirm('¿Estás seguro de vaciar el pozo de comisiones? Esto pondrá el acumulado de ganancias a 0.00 BS.')) return;
+                try {
+                    await update(ref(db), { 'partida_actual/pool_comision': 0 });
+                    alert('Pozo de comisiones reiniciado con éxito.');
+                } catch (error) {
+                    console.error(error);
+                    alert('Error al reiniciar las comisiones.');
+                }
+            });
+
+            onValue(statusConfigRef, (snapshot) => {
+                operacionesHabilitadas = snapshot.val() !== false;
+                if (operacionesHabilitadas) {
+                    toggleBtn.textContent = "Deshabilitar Recargas/Retiros";
+                    toggleBtn.className = "btn-toggle enabled";
+                } else {
+                    toggleBtn.textContent = "Habilitar Recargas/Retiros";
+                    toggleBtn.className = "btn-toggle disabled-state";
+                }
+            });
+
+            toggleBtn.addEventListener('click', async () => {
+                const nuevoEstado = !operacionesHabilitadas;
+                update(ref(db, 'config'), { operaciones_habilitadas: nuevoEstado });
+            });
+
+            onValue(ref(db, 'solicitudes'), (snapshot) => {
+                globalSolicitudes = snapshot.val() || {};
+                renderTable(document.getElementById('search-input').value);
+            });
+
+            onValue(ref(db, 'usuarios'), (snapshot) => {
+                globalUsuarios = snapshot.val() || {};
+                renderUsuariosTable();
+            });
+
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                renderTable(e.target.value);
+            });
+        }
+
+        function renderTable(filtroId = '') {
+            const tbody = document.getElementById('solicitudes-table-body');
+            tbody.innerHTML = '';
+
+            const keys = Object.keys(globalSolicitudes);
+            if (keys.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center;">No hay solicitudes registradas.</td></tr>`;
+                return;
+            }
+
+            let count = 0;
+            keys.reverse().forEach((key) => {
+                const req = globalSolicitudes[key];
+                if (filtroId && !req.id.toLowerCase().includes(filtroId.toLowerCase())) {
+                    return;
+                }
+                count++;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${key.slice(-6)}</td>
+                    <td><strong>${req.id}</strong></td>
+                    <td>${req.tipo.toUpperCase()}</td>
+                    <td>${req.monto} BS</td>
+                    <td><span class="status-badge ${req.estado}">${req.estado.toUpperCase()}</span></td>
+                    <td>
+                        ${req.estado === 'pendiente' ? `
+                            <button class="btn-action btn-accept" onclick="aprobarSolicitud('${key}', '${req.id}', '${req.tipo}', ${req.monto})">Aceptar</button>
+                            <button class="btn-action btn-reject" onclick="rechazarSolicitud('${key}')">Rechazar</button>
+                        ` : 'Completado'}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            if (count === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center;">No se encontraron resultados para ese ID.</td></tr>`;
+            }
+        }
+
+        function renderUsuariosTable() {
+            const tbody = document.getElementById('usuarios-table-body');
+            tbody.innerHTML = '';
+
+            const uKeys = Object.keys(globalUsuarios);
+            if (uKeys.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center;">No hay usuarios registrados.</td></tr>`;
+                return;
+            }
+
+            uKeys.forEach((uId) => {
+                const usr = globalUsuarios[uId];
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${uId}</strong></td>
+                    <td>${Number(usr.saldo || 0).toFixed(2)} BS</td>
+                    <td>${usr.puntos || 0} pts</td>
+                    <td>${usr.inscrito ? '<span class="status-badge aprobado">INSCRITO</span>' : '<span class="status-badge rechazado">NO INSCRITO</span>'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        window.aprobarSolicitud = async function(key, userId, tipo, monto) {
+            try {
+                await update(ref(db, `solicitudes/${key}`), { estado: 'aprobado' });
+                
+                const userSaldoRef = ref(db, `usuarios/${userId}/saldo`);
+                const snap = await get(userSaldoRef);
+                let saldoActual = Number(snap.val() || 0);
+
+                if (tipo === 'recarga') {
+                    saldoActual += monto;
+                } else if (tipo === 'retiro') {
+                    saldoActual -= monto;
+                    if (saldoActual < 0) saldoActual = 0;
+                }
+                await update(ref(db, `usuarios/${userId}`), { saldo: saldoActual });
+                alert(`Solicitud aprobada y saldo actualizado con éxito para ${userId}.`);
+            } catch (err) {
+                alert("Error al procesar la aprobación. Verifique sus permisos.");
+            }
+        };
+
+        window.rechazarSolicitud = async function(key) {
+            try {
+                await update(ref(db, `solicitudes/${key}`), { estado: 'rechazado' });
+                alert("Solicitud rechazada con éxito.");
+            } catch (err) {
+                alert("Error al procesar el rechazo.");
+            }
+        };
+    </script>
+</body>
+</html>
