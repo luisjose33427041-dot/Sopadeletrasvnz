@@ -1241,9 +1241,8 @@
         if (btnRecol) {
             btnRecol.addEventListener('click', () => {
                 if (btnRecol.classList.contains('disabled')) return;
-                const monto = prompt("Indica la cantidad de BS a recargar (Mínimo 200 BS):", "200");
-                if (!monto || Number(monto) < 200) return;
-
+                const monto = prompt("Indica la cantidad de BS a recargar (Mínimo 1000 BS):", "1000");
+                if (!monto || Number(monto) < 1000) return;
                 push(ref(db, 'solicitudes'), { 
                     id: myId, 
                     tipo: 'recarga', 
@@ -1821,6 +1820,8 @@
                                       if (userSnap.exists()) {
                                           const saldoActual = Number(userSnap.val().saldo || 0);
                                           const nuevoSaldoReembolsado = saldoActual + montoTemporalReembolso;
+                                          const entradasActuales = Number(userSnap.val().entradas || 0);
+                                          const nuevasEntradasReembolso = entradasActuales + 1; // Se le devuelve su entrada
 
                                           const poolActual = Number(datosP.pool || 0);
                                           const poolComisionActual = Number(datosP.pool_comision || 0);
@@ -1833,6 +1834,7 @@
 
                                           const updatesReembolso = {};
                                           updatesReembolso[`usuarios/${unicoId}/saldo`] = nuevoSaldoReembolsado;
+                                          updatesReembolso[`usuarios/${unicoId}/entradas`] = nuevasEntradasReembolso;
                                           updatesReembolso[`usuarios/${unicoId}/inscrito`] = false;
                                           updatesReembolso['partida_actual/pool'] = nuevoPool;
                                           updatesReembolso['partida_actual/pool_comision'] = nuevoPoolComision;
@@ -1889,12 +1891,14 @@
                         return;
                     }
 
-                    const userData = userSnap.val();
+                     const userData = userSnap.val();
                     const saldoActual = Number(userData.saldo || 0);
+                    const entradasDisponibles = Number(userData.entradas || 0);
                     const costoEntrada = 200;
 
-                    if (saldoActual < costoEntrada) {
-                        alert("Saldo insuficiente. Necesitas al menos 200 BS para entrar.");
+                    // FUENTE DE LA VERDAD: Verificación de entradas reales
+                    if (entradasDisponibles < 1) {
+                        alert("No tienes entradas disponibles. Debes realizar una recarga real de 1000 BS y esperar su aprobación para obtener entradas.");
                         return;
                     }
 
@@ -1912,6 +1916,7 @@
                     }
 
                     const nuevoSaldo = saldoActual - costoEntrada;
+                    const nuevasEntradas = entradasDisponibles - 1; // Se descuenta la entrada real
 
                     let poolActual = Number(datosPartida.pool || 0);
                     let poolComisionActual = Number(datosPartida.pool_comision || 0);
@@ -1930,6 +1935,7 @@
 
                     const actualizaciones = {};
                     actualizaciones[`usuarios/${userId}/saldo`] = nuevoSaldo;
+                    actualizaciones[`usuarios/${userId}/entradas`] = nuevasEntradas; // Se actualizan en BD
                     actualizaciones[`usuarios/${userId}/inscrito`] = true;
                     actualizaciones['partida_actual/pool'] = poolActual;
                     actualizaciones['partida_actual/pool_comision'] = poolComisionActual;
@@ -1937,7 +1943,6 @@
                     actualizaciones['partida_actual/estadoFase'] = "registro";
 
                     await update(ref(db), actualizaciones);
-                    
                     estaInscrito = true;
 
                     alert("¡Te has inscrito exitosamente a la partida! Se han descontado 200 BS.");
