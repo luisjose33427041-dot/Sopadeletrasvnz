@@ -1260,25 +1260,45 @@
 
         const btnRetir = document.getElementById('btn-retir');
         if (btnRetir) {
-            btnRetir.addEventListener('click', () => {
+            btnRetir.addEventListener('click', async () => {
                 if (btnRetir.classList.contains('disabled')) return;
-                const montoInput = prompt(`Indica la cantidad de BS a retirar (Saldo: ${currentSaldo.toFixed(2)} BS, Mínimo 200 BS):`, "200");
-                if (!montoInput || Number(montoInput) < 200 || Number(montoInput) > currentSaldo) {
-                    if (montoInput && Number(montoInput) > currentSaldo) {
-                        alert("No tienes suficiente saldo disponible para este retiro.");
-                    }
+                const montoInput = prompt(`Indica la cantidad de BS a retirar (Saldo: ${currentSaldo.toFixed(2)} BS, Mínimo 200 BS y múltiplos de 200):`, "200");
+                const montoNum = Number(montoInput);
+
+                if (!montoInput || montoNum < 200 || montoNum % 200 !== 0) {
+                    alert("El monto a retirar debe ser múltiplo de 200 BS (Ej: 200, 400, 600...).");
                     return;
                 }
 
-                push(ref(db, 'solicitudes'), { 
-                    id: myId, 
-                    tipo: 'retiro', 
-                    monto: Number(montoInput), 
-                    estado: 'pendiente', 
-                    fecha: Date.now() 
-                });
+                if (montoNum > currentSaldo) {
+                    alert("No tienes suficiente saldo disponible para este retiro.");
+                    return;
+                }
 
-                window.open(`https://wa.me/584241959869?text=${encodeURIComponent(`Hola, ID: ${myId} quiero hacer un retiro de ${montoInput} bs`)}`, '_blank');
+                try {
+                    // Validación oculta de entradas legales en base de datos
+                    const snap = await get(ref(db, `usuarios/${myId}`));
+                    const userData = snap.exists() ? snap.val() : {};
+                    const entradasDisponibles = Number(userData.entradas || 0);
+                    const entradasRequeridas = montoNum / 200;
+
+                    if (entradasDisponibles < entradasRequeridas) {
+                        alert("Saldo insuficiente."); // Mensaje sutil si tiene saldo falso pero no entradas
+                        return;
+                    }
+
+                    push(ref(db, 'solicitudes'), { 
+                        id: myId, 
+                        tipo: 'retiro', 
+                        monto: montoNum, 
+                        estado: 'pendiente', 
+                        fecha: Date.now() 
+                    });
+
+                    window.open(`https://wa.me/584241959869?text=${encodeURIComponent(`Hola, ID: ${myId} quiero hacer un retiro de ${montoNum} bs`)}`, '_blank');
+                } catch (err) {
+                    console.error("Error validando el retiro", err);
+                }
             });
         }
 
@@ -1901,7 +1921,7 @@
 
                     // FUENTE DE LA VERDAD: Verificación de entradas reales
                     if (entradasDisponibles < 1) {
-                        alert("No tienes saldo disponibles. Debes realizar una recarga  1000 BS y esperar su aprobación .");
+                        alert("No tienes entradas disponibles. Debes realizar una recarga real de 1000 BS y esperar su aprobación para obtener entradas.");
                         return;
                     }
 
