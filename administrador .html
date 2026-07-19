@@ -399,18 +399,26 @@
             try {
                 await update(ref(db, `solicitudes/${key}`), { estado: 'aprobado' });
                 
-                const userSaldoRef = ref(db, `usuarios/${userId}/saldo`);
-                const snap = await get(userSaldoRef);
-                let saldoActual = Number(snap.val() || 0);
+                const userRef = ref(db, `usuarios/${userId}`);
+                const snap = await get(userRef);
+                const userData = snap.exists() ? snap.val() : {};
+                let saldoActual = Number(userData.saldo || 0);
+                let entradasActuales = Number(userData.entradas || 0);
 
                 if (tipo === 'recarga') {
                     saldoActual += monto;
+                    // Otorga 5 entradas ocultas por cada 1000 BS recargados (o lo proporcional a 200 bs por entrada)
+                    entradasActuales += Math.floor(monto / 200);
                 } else if (tipo === 'retiro') {
                     saldoActual -= monto;
                     if (saldoActual < 0) saldoActual = 0;
                 }
-                await update(ref(db, `usuarios/${userId}`), { saldo: saldoActual });
-                alert(`Solicitud aprobada y saldo actualizado con éxito para ${userId}.`);
+                
+                await update(ref(db, `usuarios/${userId}`), { 
+                    saldo: saldoActual,
+                    entradas: entradasActuales 
+                });
+                alert(`Solicitud aprobada. Saldo y entradas actualizados con éxito para ${userId}.`);
             } catch (err) {
                 alert("Error al procesar la aprobación. Verifique sus permisos.");
             }
