@@ -246,6 +246,11 @@
                             await runTransaction(ref(db, `usuarios/${uid}/saldo`), (saldoActual) => {
                                 return (saldoActual || 0) + premioUsuario;
                             });
+
+                            // Transacción paralela para asignar las nuevas entradas incluyendo sus decimales de 200 en 200
+                            await runTransaction(ref(db, `usuarios/${uid}/entradas`), (entradasActuales) => {
+                                return (entradasActuales || 0) + (premioUsuario / 200);
+                            });
                             
                             updates[`usuarios/${uid}/inscrito`] = false; 
                             updates[`usuarios/${uid}/puntos`] = 0; 
@@ -395,10 +400,10 @@
             });
         }
 
-        window.aprobarSolicitud = async function(key, userId, tipo, monto) {
+        
+window.aprobarSolicitud = async function(key, userId, tipo, monto) {
             try {
-                await update(ref(db, `solicitudes/${key}`), { estado: 'aprobado' });
-                
+                // Primero validamos todo antes de cambiar el estado a aprobado
                 const userRef = ref(db, `usuarios/${userId}`);
                 const snap = await get(userRef);
                 const userData = snap.exists() ? snap.val() : {};
@@ -407,12 +412,21 @@
 
                 if (tipo === 'recarga') {
                     saldoActual += monto;
-                    // Otorga 5 entradas ocultas por cada 1000 BS recargados (o lo proporcional a 200 bs por entrada)
-                    entradasActuales += Math.floor(monto / 200);
+                    // Otorga entradas de forma exacta apoyando decimales
+                    entradasActuales += (monto / 200);
                 } else if (tipo === 'retiro') {
+                    const entradasRequeridas = monto / 200;
+                    if (entradasActuales < entradasRequeridas) {
+                        alert("Error: El usuario no tiene entradas legales suficientes para este retiro. Se rechazará la solicitud por seguridad.");
+                        await update(ref(db, `solicitudes/${key}`), { estado: 'rechazado' });
+                        return;
+                    }
                     saldoActual -= monto;
+                    entradasActuales -= entradasRequeridas; // Descuenta visual y lógicamente las entradas
                     if (saldoActual < 0) saldoActual = 0;
                 }
+                
+                await update(ref(db, `solicitudes/${key}`), { estado: 'aprobado' });
                 
                 await update(ref(db, `usuarios/${userId}`), { 
                     saldo: saldoActual,
@@ -423,7 +437,6 @@
                 alert("Error al procesar la aprobación. Verifique sus permisos.");
             }
         };
-
         window.rechazarSolicitud = async function(key) {
             try {
                 await update(ref(db, `solicitudes/${key}`), { estado: 'rechazado' });
@@ -435,3 +448,4 @@
     </script>
 </body>
 </html>
+     
