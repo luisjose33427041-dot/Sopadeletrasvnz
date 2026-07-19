@@ -1039,59 +1039,59 @@
             const diccionarioRef = ref(database, 'diccionario_fijo');
             runTransaction(diccionarioRef, (currentData) => {
                 if (currentData === null) {
-                    const palabras = [
-                        "perro", "gato", "casa", "arbol", "carro", "libro", "mesa", "silla", "sol", "luna",
-                        "agua", "fuego", "tierra", "aire", "computadora", "telefono", "reloj", "llave", "puerta", "ventana",
-                        "ciudad", "pais", "pueblo", "calle", "camino", "puente", "rio", "mar", "lago", "monte",
-                        "juan", "pedro", "maria", "ana", "luis", "carlos", "jose", "sofia", "lucia", "diego",
-                        "leon", "tigre", "oso", "lobo", "zorro", "jirafa", "elefante", "cebra", "mono", "raton",
-                        "aguila", "loro", "pato", "gallo", "pollo", "pez", "tiburon", "ballena", "delfin", "pulpo",
-                        "manzana", "platano", "uva", "naranja", "limon", "fresa", "mango", "pera", "piña", "sandia",
-                        "tomate", "papa", "cebolla", "ajo", "zanahoria", "lechuga", "arroz", "trigo", "maiz", "frijol",
-                        "madrid", "paris", "roma", "berlin", "londres", "tokio", "pekin", "el Cairo", "lima", "bogota",
-                        "mexico", "caracas", "quito", "santiago", "buenos Aires", "brasilia", "montevideo", "asuncion", "la Paz", "sucre",
-                        "camisa", "pantalon", "zapato", "media", "gorra", "chaqueta", "vestido", "falda", "corbata", "reloj",
-                        "oro", "plata", "cobre", "hierro", "plomo", "zinc", "aluminio", "bronce", "platino", "mercurio",
-                        "medico", "abogado", "ingeniero", "profesor", "doctor", "dentista", "policia", "bombero", "soldado", "piloto",
-                        "guitarra", "piano", "violin", "flauta", "tambor", "trompeta", "arpa", "saxofon", "organo", "bajo",
-                        "futbol", "beisbol", "basket", "tenis", "natacion", "atletismo", "boxeo", "ciclismo", "ajedrez", "karate",
-                        "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
-                        "noviembre", "diciembre", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo", "tiempo",
-                        "rojo", "azul", "verde", "amarillo", "negro", "blanco", "gris", "marron", "rosa", "morado",
-                        "cuadrado", "circulo", "triangulo", "rectangulo", "rombo", "linea", "punto", "plano", "cubo", "esfera",
-                        "guitarra", "musica", "cancion", "ritmo", "baile", "teatro", "cine", "pintura", "estatua", "museo",
-                        "hospital", "escuela", "colegio", "iglesia", "hotel", "banco", "tienda", "mercado", "fabrica", "granja",
-                        "carta", "postal", "correo", "paquete", "sello", "sobre", "papel", "lapiz", "pluma", "tinta",
-                        "espejo", "peine", "cepillo", "jabon", "toalla", "crema", "perfume", "tijeras", "aguja", "hilo",
-                        "plato", "vaso", "taza", "cuchara", "tenedor", "cuchillo", "sarten", "olla", "horno", "cocina",
-                        "cama", "almohada", "saba", "manta", "ropero", "espejo", "cuadro", "alfombra", "lampara", "cortina",
-                        "padre", "madre", "hijo", "hija", "hermano", "hermana", "abuelo", "abuela", "tio", "tia",
-                        "primo", "prima", "sobrino", "sobrina", "esposo", "esposa", "amigo", "amiga", "vecino", "compañero",
-                        "queso", "pan", "leche", "huevo", "carne", "pollo", "pescado", "sal", "azucar", "aceite",
-                        "harina", "mantequilla", "cafe", "te", "jugo", "refresco", "vino", "cerveza", "agua", "hielo",
-                        "nieve", "lluvia", "viento", "tormenta", "trueno", "rayo", "nube", "niebla", "granizo", "clima",
-                        "verano", "invierno", "otoño", "primavera", "estacion", "año", "mes", "semana", "dia", "hora",
-                        "minuto", "segundo", "mañana", "tarde", "noche", "madrugada", "ayer", "hoy", "mañana", "fecha",
-                        "norte", "sur", "este", "oeste", "brujula", "mapa", "globo", "atlas", "escala", "ruta",
-                        "avion", "tren", "barco", "submarino", "moto", "bici", "camion", "bus", "metro", "taxi",
-                        "cohete", "satelite", "planeta", "estrella", "galaxia", "universo", "cosmos", "orbita", "gravedad", "telescopio",
-                        "algebra", "geometria", "calculo", "fisica", "quimica", "biologia", "historia", "geografia", "arte", "idioma",
-                        "español", "ingles", "frances", "aleman", "italiano", "portugues", "chino", "japones", "ruso", "arabe",
-                        "libro", "revista", "diario", "folleto", "novela", "poema", "cuento", "fabula", "leyenda", "mito",
-                        "televisor", "radio", "camara", "video", "cine", "actor", "actriz", "director", "guion", "premio",
-                        "boda", "fiesta", "cumpleaños", "bautizo", "reunion", "cena", "almuerzo", "desayuno", "merienda", "brindis",
-                        "arroz", "pasta", "sopa", "ensalada", "pure", "guiso", "asado", "frito", "horneado", "vapor",
-                        "hormiga", "abeja", "avispa", "mariposa", "mosca", "mosquito", "escarabajo", "cucaracha", "araña", "alacran",
-                        "serpiente", "tortuga", "cocodrilo", "lagarto", "iguana", "sapo", "rana", "salamandra", "triton", "renacuajo",
-                        "pino", "roble", "palmera", "rose", "clavel", "girasol", "orquidea", "tulipan", "margarita", "lirio",
-                        "trigo", "cebada", "centeno", "avena", "sorgon", "mijo", "soja", "lenteja", "garbanzo", "guisante",
-                        "oro", "diamante", "rubi", "esmeralda", "zafiro", "perla", "jade", "opalo", "turquesa", "cuarzo",
-                        "hierro", "acero", "carbon", "petroleo", "gas", "energia", "electricidad", "fuerza", "potencia", "trabajo",
-                        "fabrica", "taller", "oficina", "estudio", "laboratorio", "clinica", "farmacia", "optica", "gimnasio", "estadio",
-                        "teatro", "auditorio", "palacio", "castillo", "torre", "muralla", "templo", "catedral", "capilla", "altar",
-                        "parque", "jardin", "bosque", "selva", "desierto", "sabana", "tundra", "pradera", "valle", "llanura"
-                    ];
-                    const diccionarioData = {};
+         const palabras = [
+    "abad", "acta", "afán", "agua", "alas", "alba", "alce", "alea", "alfa", "algo",
+    "alma", "alta", "alto", "allá", "allí", "aman", "amar", "amas", "amén", "amor",
+    "ando", "anís", "apta", "apto", "arca", "arco", "ardo", "área", "ares", "arma",
+    "arpa", "arte", "asco", "asno", "aspa", "asta", "auto", "aval", "aves", "axil",
+    "ayer", "azul", "baba", "baco", "bada", "baga", "baje", "bajo", "bala", "balo",
+    "baño", "base", "bata", "bate", "bazo", "bebé", "beca", "beso", "beta", "bici",
+    "bien", "bife", "bita", "bloc", "boba", "bobo", "boca", "boda", "boga", "bola",
+    "bono", "bota", "bote", "boto", "boya", "brea", "brío", "buba", "buce", "baya",
+    "bufo", "búho", "bula", "bura", "buró", "buje", "buzo", "byte", "cabo", "caca",
+    "caco", "cado", "caen", "caer", "caes", "café", "caja", "cala", "calo", "cama",
+    "cana", "cano", "caos", "capa", "capo", "cara", "caro", "casa", "casi", "caso",
+    "cata", "cava", "cayo", "cazo", "cebó", "ceca", "ceda", "cedo", "ceja", "celo",
+    "cena", "ceno", "cepa", "cepo", "cera", "cero", "ceso", "chef", "chao", "chic",
+    "chip", "clan", "clic", "club", "coca", "coco", "coda", "codo", "coja", "cojo",
+    "cola", "coló", "coma", "come", "como", "cono", "copa", "copo", "coro", "cosa",
+    "coso", "cota", "coto", "crac", "cría", "crío", "cruz", "cuba", "cubo", "cuco",
+    "cuda", "cuna", "cupo", "cura", "curo", "cuña", "cuño", "dado", "daga", "dala",
+    "dale", "dama", "daño", "dará", "daré", "dato", "deba", "debe", "debo", "dedo",
+    "deja", "deje", "dejo", "dele", "dina", "demo", "deán", "dial", "días", "dice",
+    "digo", "dila", "dile", "dilo", "dime", "dino", "dios", "dirá", "diré", "diva",
+    "divo", "doce", "dogo", "dola", "dolo", "doma", "domo", "dona", "dono", "doña",
+    "dora", "doro", "dote", "doto", "dual", "duda", "dudo", "dula", "duma", "duna",
+    "dura", "duro", "echo", "edad", "edén", "edil", "egeo", "egos", "ejes", "elfo",
+    "ella", "ello", "emes", "emir", "ente", "eolo", "epas", "erad", "eran", "eras",
+    "eres", "ergo", "eros", "erró", "eses", "esta", "este", "esto", "evas", "ecos",
+    "enes", "faba", "faca", "fado", "fajo", "falo", "fama", "faro", "fase", "fata",
+    "fato", "fava", "fela", "feno", "feos", "fera", "fero", "feta", "feto", "fiad",
+    "fiar", "fían", "fico", "fido", "figo", "fija", "fijo", "fila", "filo", "fino",
+    "flor", "foca", "foco", "fofo", "fofa", "foja", "fono", "foso", "foto", "frac",
+    "fría", "frío", "fufa", "fuga", "fugo", "fula", "fuma", "fumo", "gafa", "gafe",
+    "gala", "galo", "gama", "gamo", "gana", "gano", "gato", "gata", "gayo", "gaya",
+    "gasa", "gaza", "gema", "geno", "giba", "giga", "gira", "giro", "godo", "goda",
+    "gogo", "gola", "goma", "gota", "gozo", "goza", "gran", "gres", "gris", "grúa",
+    "guía", "guíe", "guío", "gula", "gulo", "gurú", "haba", "hace", "hago", "hada",
+    "hado", "hala", "halo", "hato", "haya", "heno", "hila", "hilo", "hito", "hoja",
+    "hola", "huso", "hora", "hoyo", "hube", "hubo", "huir", "huye", "huyo", "ibis",
+    "idea", "ideo", "iglú", "inca", "info", "iodo", "irán", "irás", "iría", "iris",
+    "isla", "jaba", "jaca", "jade", "jafa", "jala", "jalo", "jama", "jame", "jara",
+    "jaro", "jato", "jazz", "jefa", "jefe", "jebe", "jeta", "joya", "joyo", "juan",
+    "jugo", "humo", "jura", "juro", "kiko", "kilo", "kiwi", "laca", "lazo", "laco",
+    "lado", "lago", "laja", "lama", "lamo", "lana", "lapa", "lata", "late", "lava",
+    "lavo", "leal", "lean", "leas", "león", "leda", "ledo", "leer", "lees", "lega",
+    "lego", "lema", "leña", "leño", "leva", "leyó", "lían", "loar", "liga", "ligo",
+    "lija", "lijo", "lila", "lima", "limo", "lino", "lira", "liso", "lita", "lito",
+    "loba", "lobo", "loca", "loco", "lodo", "lona", "lora", "loro", "losa", "loza",
+    "luca", "luce", "ludo", "luir", "luna", "lupa", "luso", "maca", "mazo", "maco",
+    "mago", "maga", "maíz", "maja", "majo", "mala", "malo", "mama", "mami", "maní",
+    "mano", "mapa", "masa", "mata", "mate", "mato", "maya", "mayo", "mear", "meca",
+    "meco", "mega", "mejí", "mela", "meló", "menú", "mero", "mesa", "meta", "metí",
+    "meto", "miar", "miau", "mica", "mico", "mida", "mido", "miel", "miga", "milo"
+];
+  const diccionarioData = {};
                     palabras.forEach((palabra, index) => {
                         diccionarioData[`palabra_${index + 1}`] = palabra;
                     });
@@ -1099,7 +1099,10 @@
                 }
                 return undefined;
             });
-        }
+         }              
+                
+        
+    
 
         let myId = '';
         let correoActualGlobal = '';
