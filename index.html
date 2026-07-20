@@ -1618,8 +1618,7 @@
                         } else if (modalApodo) {
                             modalApodo.style.display = 'flex';
                         }
-
-                    } else if (textoBoton.includes("Amigos / Social")) {
+} else if (textoBoton.includes("Amigos / Social")) {
                         document.getElementById('modal-social').style.display = 'flex';
                         const contenedorSocial = document.getElementById('contenedor-lista-social');
                         contenedorSocial.innerHTML = '<p style="text-align:center; color:#cbd5e1;">Cargando usuarios...</p>';
@@ -1628,6 +1627,10 @@
                             contenedorSocial.innerHTML = '';
                             if (snap.exists()) {
                                 const usuariosData = snap.val();
+                                
+                                // 1. Creamos la variable Anti-Spam global para esta ventana
+                                let ultimoClickInvitacion = 0;
+
                                 Object.keys(usuariosData).forEach(uid => {
                                     if(uid === myId) return; // No mostrarse a sí mismo
                                     
@@ -1642,14 +1645,20 @@
                                             <span class="social-user-name">👤 ${nombre}</span>
                                             <span style="font-size:0.7rem; color:#94a3b8;">${uPuntos} pts</span>
                                         </div>
-                                        <button class="btn-invitar" data-uid="${uid}">Invitar</button>
+                                        <button class="btn-invitar" id="btn-invitar-${uid}" data-uid="${uid}">Invitar</button>
                                     `;
                                     contenedorSocial.appendChild(row);
-                                });
 
-                                // Funcionalidad de enviar invitación
-                                document.querySelectorAll('.btn-invitar').forEach(btn => {
+                                    // 2. Le asignamos el evento Anti-Spam a cada botón generado
+                                    const btn = row.querySelector(`#btn-invitar-${uid}`);
                                     btn.addEventListener('click', (e) => {
+                                        const ahora = Date.now();
+                                        if (ahora - ultimoClickInvitacion < 5000) { 
+                                            alert("¡Espera 5 segundos antes de enviar otra invitación!");
+                                            return; 
+                                        }
+                                        
+                                        ultimoClickInvitacion = ahora;
                                         const uidDestino = e.target.getAttribute('data-uid');
                                         const invRef = ref(db, `invitaciones/${uidDestino}`);
                                         set(invRef, {
@@ -1659,6 +1668,10 @@
                                         }).then(() => {
                                             e.target.textContent = "Enviada ✓";
                                             e.target.style.background = "#10b981";
+                                            setTimeout(() => {
+                                                e.target.textContent = "Invitar";
+                                                e.target.style.background = "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)";
+                                            }, 5000);
                                         });
                                     });
                                 });
@@ -1666,7 +1679,7 @@
                         });
 
                     } else if (textoBoton.includes("Audio y Gráficos")) {
-                        document.getElementById('modal-audio-graficos').style.display = 'flex';
+                       document.getElementById('modal-audio-graficos').style.display = 'flex';
                     } else if (textoBoton.includes("Tema / Apariencia")) {
                         document.getElementById('modal-temas').style.display = 'flex';
                     } else if (textoBoton.includes("Tutorial / Cómo Jugar")) {
@@ -3071,7 +3084,7 @@
                 try {
                     await set(botRef, {
                         ingresado: true,
-                        montoTemporal: 0,
+                        montoTemporal: 200,
                         fecha: Date.now()
                     });
 
