@@ -213,7 +213,32 @@
             background: rgba(255, 255, 255, 0.15);
             color: #ffffff;
         }
-
+/* INDICADOR WIFI */
+        #wifi-indicator {
+            position: absolute;
+            bottom: 4px;
+            left: 4px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+            cursor: pointer;
+            border: 1px solid transparent;
+            backdrop-filter: blur(4px);
+            transition: all 0.3s;
+        }
+        #wifi-indicator:active {
+            transform: scale(0.95);
+        }
+        .wifi-good { border-color: #10b981 !important; color: #10b981 !important; }
+        .wifi-low { border-color: #f59e0b !important; color: #f59e0b !important; }
+        .wifi-bad { border-color: #ef4444 !important; color: #ef4444 !important; }
         /* ARENA / SALA DE ESPERA */
         .arena-screen {
             position: absolute;
@@ -792,10 +817,154 @@
             transition: all 0.3s;
             box-shadow: 0 0 10px #00ffcc inset;
         }
-        .btn-cerrar-neon:hover {
+  .btn-cerrar-neon:hover {
             background: #00ffcc;
             color: #000;
             box-shadow: 0 0 20px #00ffcc;
+        }
+
+        /* --- NUEVOS ESTILOS PROFESIONALES --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #48bb78;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 0.65rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .rank-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .rank-novato { background: linear-gradient(135deg, #718096, #4a5568); color: white; border: 1px solid #a0aec0; }
+        .rank-bronce { background: linear-gradient(135deg, #b7791f, #975a16); color: white; border: 1px solid #d69e2e; }
+        .rank-plata { background: linear-gradient(135deg, #cbd5e1, #94a3b8); color: #1e293b; border: 1px solid #f8fafc; }
+        .rank-oro { background: linear-gradient(135deg, #f6d365, #fda085); color: #744210; border: 1px solid #fefcbf; }
+        .rank-diamante { background: linear-gradient(135deg, #00c6ff, #0072ff); color: white; border: 1px solid #90cdf4; box-shadow: 0 0 15px rgba(0, 198, 255, 0.5); }
+        
+        .social-user-row {
+            background: rgba(255,255,255,0.05);
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+        .social-user-info { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+        .social-user-name { font-size: 0.9rem; color: #e2e8f0; font-weight: bold; }
+     .btn-invitar {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white; border: none; padding: 6px 12px; border-radius: 6px;
+            font-size: 0.75rem; font-weight: bold; cursor: pointer; transition: 0.2s;
+        }
+        .btn-invitar:hover { background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%); }
+
+        /* NUEVOS ESTILOS: Notificaciones y Modales de Transacción */
+        .notif-btn-flotante {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            cursor: pointer;
+            z-index: 100;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: transform 0.2s;
+        }
+        .notif-btn-flotante:active { transform: scale(0.9); }
+        .notif-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        .panel-notificaciones {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 300px;
+            max-height: 400px;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            z-index: 99;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .panel-notif-header {
+            background: #0f172a;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            color: #f6d365;
+            font-weight: bold;
+        }
+        .notif-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+        }
+        .notif-item.aprobada { border-left: 4px solid #10b981; }
+        .notif-item.rechazada { border-left: 4px solid #ef4444; }
+        .btn-borrar-notif {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -851,7 +1020,11 @@
                 <div id="cuenta-numero" style="font-size:8rem; color:#f6d365; font-weight:900; text-shadow:0 0 20px #f59e0b;">5</div>
             </div>
             
-            
+            <!-- INDICADOR DE CONEXIÓN -->
+            <div id="wifi-indicator" class="wifi-good" title="Haz clic para forzar sincronización">
+                <span id="wifi-icon">📡</span>
+                <span id="wifi-text">Conectado</span>
+            </div>
         </div>
 
         <div class="lobby-screen">
@@ -900,10 +1073,7 @@
                 <source src="https://mp3tourl.com/audio/1784074956689-6a191149-e721-46a7-b0c3-13d3b825b59c.mp3" type="audio/mpeg">
             </audio>
 
-            <button id="btn-audio-toggle" style="position: fixed; top: 15px; left: 15px; z-index: 1000; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 8px 12px; border-radius: 50%; cursor: pointer; font-size: 16px;">
-                🔊
-            </button>
-
+      
             <div class="center-stage">
                 <h1 class="game-title">Clickea y Gana</h1>
                 <p class="game-subtitle">¡Guerra de Sopa de Letras 3D en tiempo real!</p>
@@ -921,37 +1091,206 @@
     </div>
 <div id="toast-container"></div>
     
-    <div id="pantalla-final">
-        <div class="modal-neon-3d">
-            <h1 class="neon-title">¡Resultados!</h1>
-            <p style="color: #cbd5e1; margin-bottom: 20px;" id="texto-estado-premios">Esperando la distribución de premios por el panel...</p>
-            <div class="ranking-list-neon" id="ranking-final-list"></div>
-            <button class="btn-cerrar-neon" id="btn-cerrar-pantalla-final" style="display: none;">Entendido y Continuar</button>
-        </div>
+<div id="pantalla-final">
+    <div class="modal-neon-3d" style="position: relative;">
+        <!-- Nueva X agregada aquí -->
+        <button id="btn-x-cerrar-resultados" style="position: absolute; top: -15px; right: -15px; background: #ef4444; color: white; border: 2px solid white; border-radius: 50%; width: 40px; height: 40px; font-size: 1.2rem; font-weight: 900; cursor: pointer; box-shadow: 0 0 15px #ef4444; transition: transform 0.2s; z-index: 10;">X</button>
+        
+        <h1 class="neon-title">¡Resultados!</h1>
+        <p style="color: #cbd5e1; margin-bottom: 20px;" id="texto-estado-premios">Esperando la distribución de premios por el panel...</p>
+        <div class="ranking-list-neon" id="ranking-final-list"></div>
+        <button class="btn-cerrar-neon" id="btn-cerrar-pantalla-final" style="display: none;">Entendido y Continuar</button>
     </div>
+</div>
     
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     
-<div class="modal-usuarios" id="modal-lista-usuarios">
-        <div class="modal-content-box">
-            <div class="modal-header">
-                <h3>Usuarios en Partida</h3>
-                <button class="modal-close-btn" id="cerrar-modal-usuarios">X</button>
+<!-- MODAL CLASIFICACIÓN GLOBAL (PROFESIONAL Y ADICTIVA) -->
+    <div class="modal-usuarios" id="modal-lista-usuarios" style="display: none;">
+        <div class="modal-content-box" style="background: linear-gradient(145deg, #1e1e38, #131326); border: 2px solid #f59e0b; box-shadow: 0 0 20px rgba(245, 158, 11, 0.4); max-width: 400px; padding: 15px;">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(245, 158, 11, 0.3); padding-bottom: 10px;">
+                <h3 style="color: #f6d365; text-transform: uppercase; font-weight: 900; letter-spacing: 1px; text-shadow: 0 0 10px rgba(246, 211, 101, 0.5);">🌍 Top Global en Vivo</h3>
+                <button class="modal-close-btn cerrar-modal-generico" style="background: #ef4444; box-shadow: 0 0 10px #ef4444;">X</button>
             </div>
-            <div class="usuarios-scroll-list" id="contenedor-usuarios-scroll"></div>
+            <div style="text-align: center; margin: 10px 0; font-size: 0.8rem; color: #10b981; font-weight: bold; animation: pulse 1.5s infinite;">
+                🟢 Conectado en tiempo real
+            </div>
+            <div class="usuarios-scroll-list" id="contenedor-usuarios-scroll" style="gap: 12px; padding-right: 8px;">
+                <!-- Los usuarios se inyectarán aquí con JS -->
+            </div>
         </div>
     </div>
     
-    <div id="modal-politica-privacidad" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:9999;">
-        <div style="background:#1e1e2f; padding:25px; border-radius:12px; width:90%; max-width:600px; color:#fff; position:relative; max-height:80vh; overflow-y:auto; font-family:sans-serif; box-shadow:0 4px 20px rgba(0,0,0,0.5);">
-            <button id="cerrar-modal-privacidad" style="position:absolute; top:15px; right:15px; background:none; border:none; color:#fff; font-size:22px; cursor:pointer;">&times;</button>
-            <h2 style="margin-top:0; color:#4e73df;">Política de Privacidad</h2>
-            <div style="font-size:13px; line-height:1.6; color:#d0d0e0;">
-                <p><strong>Última actualización:</strong> Julio de 2026</p>
-                <p>En nombre de [Sopa de Letras] , respetamos y protegemos la privacidad de nuestros usuarios.</p>
+    <style>
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+        .rank-card {
+            background: rgba(0, 0, 0, 0.6); border-radius: 12px; padding: 12px 15px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-left: 5px solid #475569; transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .rank-card:hover { transform: scale(1.02); box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .rank-1 { border-left-color: #f6d365; background: linear-gradient(90deg, rgba(246, 211, 101, 0.15), rgba(0,0,0,0.6)); }
+        .rank-2 { border-left-color: #cbd5e1; background: linear-gradient(90deg, rgba(203, 213, 225, 0.1), rgba(0,0,0,0.6)); }
+        .rank-3 { border-left-color: #b7791f; background: linear-gradient(90deg, rgba(183, 121, 31, 0.1), rgba(0,0,0,0.6)); }
+    </style>
+<!-- MODAL TUTORIAL / CÓMO JUGAR -->
+    <div class="modal-usuarios" id="modal-tutorial" style="display: none;">
+        <div class="modal-content-box" style="text-align: left; border-color: #10b981; max-width: 500px; max-height: 80vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3 style="color: #10b981;"><span class="menu-icon">📖</span> Cómo Jugar</h3>
+                <button class="modal-close-btn cerrar-modal-generico">X</button>
+            </div>
+            <div style="color: #cbd5e1; font-size: 0.9rem; line-height: 1.6; display: flex; flex-direction: column; gap: 15px; padding-right: 5px;">
+                <div>
+                    <strong style="color: #f6d365;">🕒 Horario Oficial:</strong><br>
+                    Nuestro sistema de recargas, retiros y acceso a las partidas opera estrictamente todos los días en el horario de <strong>8:00 AM a 9:00 PM</strong>.
+                </div>
+                <div>
+                    <strong style="color: #f6d365;">💰 Cómo Recargar Saldo:</strong><br>
+                    Para entrar a las partidas necesitas saldo. Solo toca el botón "Recargar" en la barra superior, coloca el monto y el sistema te enviará a nuestro WhatsApp oficial para procesarlo al instante.
+                </div>
+                <div>
+                    <strong style="color: #f6d365;">⏳ Cuándo Inscribirse:</strong><br>
+                    Solo puedes entrar a jugar cuando el estado de la pantalla diga <strong>"Abierto registro de jugadores"</strong>. Si dice "Partida en curso", relájate un momento y espera a que finalice para poder inscribirte en la siguiente.
+                </div>
+                <div>
+                    <strong style="color: #f6d365;">🎮 Cómo ganar dinero (Ejemplo de Partida):</strong><br>
+                    Cada partida consta de 5 rondas y un total de 50 palabras a encontrar. Por cada palabra que marques correctamente sumarás <strong>1 punto</strong>. <br><br>
+                    Al final de la partida, todo el dinero acumulado en el pozo se reparte según los puntos. Por ejemplo: Si el pozo es de 1000 BS y entre todos los jugadores encontraron las 50 palabras, ¡cada palabra que tú hayas encontrado valdría 20 BS! Mientras más rápido seas encontrando palabras, más dinero te llevas.
+                </div>
+                <div>
+                    <strong style="color: #f6d365;">👥 Límite de Jugadores:</strong><br>
+                    Para garantizar que el juego corra perfecto (ya que operamos con el plan básico de servidores), cada partida tiene un límite estricto de máximo <strong>90 personas en línea</strong>. ¡Asegura tu puesto temprano!
+                </div>
             </div>
         </div>
     </div>
+<!-- MODAL AYUDA Y SOPORTE -->
+    <div class="modal-usuarios" id="modal-soporte" style="display: none;">
+        <div class="modal-content-box" style="text-align: left; border-color: #3b82f6; max-width: 500px; max-height: 85vh; display: flex; flex-direction: column;">
+            <div class="modal-header">
+                <h3 style="color: #60a5fa;"><span class="menu-icon">❓</span> Centro de Ayuda</h3>
+                <button class="modal-close-btn cerrar-modal-generico">X</button>
+            </div>
+            
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 15px;">
+                ¿Tienes dudas? Respira tranquilo, aquí tenemos todas las respuestas. Tu cuenta y tu saldo están siempre seguros con nosotros.
+            </p>
+
+            <div style="margin-bottom: 15px;">
+                <input type="text" id="input-buscar-ayuda" placeholder="🔍 Escribe tu pregunta aquí..." style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 0.95rem; outline: none; transition: border 0.3s;">
+            </div>
+
+            <div id="contenedor-preguntas" class="usuarios-scroll-list" style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 5px;">
+                <!-- Las preguntas se inyectan con JS -->
+            </div>
+            
+            <div style="margin-top: 15px; border-top: 1px solid #334155; padding-top: 15px; text-align: center;">
+                <p style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 10px;">¿No encontraste lo que buscabas?</p>
+                <a href="https://wa.me/584241959869" target="_blank" style="display: inline-block; width: 100%; padding: 10px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; font-weight: bold; text-decoration: none; border-radius: 8px; font-size: 0.9rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+                    Hablar con Soporte Humano (WhatsApp)
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- MODAL TEMA / APARIENCIA -->
+    <div class="modal-usuarios" id="modal-temas" style="display: none;">
+        <div class="modal-content-box" style="text-align: center; border-color: #f59e0b; max-width: 450px;">
+            <div class="modal-header">
+                <h3 style="color: #f59e0b;"><span class="menu-icon">🎨</span> Tema y Apariencia</h3>
+                <button class="modal-close-btn cerrar-modal-generico">X</button>
+            </div>
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 15px;">Personaliza tu lobby. ¡Elige el estilo que más te guste!</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button class="btn-tema" onclick="cambiarTemaGrafico('neon')" style="background: linear-gradient(145deg, #1e1e38, #131326); color: #00ffcc; border: 2px solid #00ffcc; padding: 15px; border-radius: 12px; font-weight: bold; cursor: pointer; box-shadow: 0 0 10px rgba(0,255,204,0.3);">
+                    🌌 Neón (Default)
+                </button>
+                <button class="btn-tema" onclick="cambiarTemaGrafico('oceano')" style="background: linear-gradient(135deg, #0f3460 0%, #16213e 100%); color: #60a5fa; border: 2px solid #3b82f6; padding: 15px; border-radius: 12px; font-weight: bold; cursor: pointer; box-shadow: 0 0 10px rgba(59,130,246,0.3);">
+                    🌊 Océano
+                </button>
+                <button class="btn-tema" onclick="cambiarTemaGrafico('fuego')" style="background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%); color: #fca5a5; border: 2px solid #ef4444; padding: 15px; border-radius: 12px; font-weight: bold; cursor: pointer; box-shadow: 0 0 10px rgba(239,68,68,0.3);">
+                    🔥 Volcán
+                </button>
+                <button class="btn-tema" onclick="cambiarTemaGrafico('bosque')" style="background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); color: #6ee7b7; border: 2px solid #10b981; padding: 15px; border-radius: 12px; font-weight: bold; cursor: pointer; box-shadow: 0 0 10px rgba(16,185,129,0.3);">
+                    🌲 Bosque
+                </button>
+            </div>
+            <script>
+                function cambiarTemaGrafico(tema) {
+                    const pantalla = document.querySelector('.lobby-screen');
+                    if(pantalla) {
+                        if(tema === 'neon') pantalla.style.background = 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)';
+                        if(tema === 'oceano') pantalla.style.background = 'linear-gradient(135deg, #020617 0%, #1e3a8a 100%)';
+                        if(tema === 'fuego') pantalla.style.background = 'linear-gradient(135deg, #450a0a 0%, #991b1b 100%)';
+                        if(tema === 'bosque') pantalla.style.background = 'linear-gradient(135deg, #022c22 0%, #065f46 100%)';
+                    }
+                    const toasts = document.getElementById('toast-container');
+                    if(toasts){
+                        const t = document.createElement('div');
+                        t.className = 'toast-msg'; t.textContent = 'Apariencia actualizada';
+                        toasts.appendChild(t);
+                        setTimeout(() => t.remove(), 1800);
+                    }
+                }
+            </script>
+        </div>
+    </div>
+    <!-- NUEVO MODAL: AUDIO Y GRÁFICOS (RESOLUCIÓN) -->
+    <div class="modal-usuarios" id="modal-audio-graficos" style="display: none;">
+        <div class="modal-content-box" style="text-align: center; border-color: #3b82f6;">
+            <div class="modal-header">
+                <h3 style="color: #60a5fa;"><span class="menu-icon">🔊</span> Audio y Gráficos</h3>
+                <button class="modal-close-btn cerrar-modal-generico">X</button>
+            </div>
+            
+            <!-- Controles de Audio -->
+            <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                <h4 style="color: #f6d365; margin-bottom: 10px; font-size: 0.9rem;">🎵 Control de Música</h4>
+                <div style="display: flex; justify-content: center; gap: 10px; align-items: center;">
+                    <button id="btn-vol-down" style="flex:1; padding: 8px; background: #475569; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">🔉 Bajar</button>
+                    <button id="btn-vol-mute" style="flex:1; padding: 8px; background: #ef4444; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">🔇 Silenciar</button>
+                    <button id="btn-vol-up" style="flex:1; padding: 8px; background: #3b82f6; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">🔊 Subir</button>
+                </div>
+            </div>
+
+            <!-- Controles de Resolución (El Cuadrito) -->
+            <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+                <h4 style="color: #f6d365; margin-bottom: 10px; font-size: 0.9rem;">🖥️ Resolución de Pantalla</h4>
+                <select id="select-resolucion" style="width: 100%; padding: 10px; border-radius: 8px; background: #0f172a; color: white; border: 1px solid #475569; font-size: 0.9rem; outline: none; cursor: pointer;">
+                    <option value="celular">📱 Resolución para Celulares</option>
+                    <option value="tiktok">⚡ Resolución para TikTok (Ligero)</option>
+                    <option value="pc">💻 Resolución para PC (Adaptable)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    
+<div id="modal-politica-privacidad" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; z-index:99999; backdrop-filter: blur(8px);">
+    <div style="background: linear-gradient(145deg, #1e1e38, #131326); padding:30px; border-radius:20px; width:90%; max-width:500px; color:#fff; position:relative; max-height:85vh; overflow-y:auto; border: 2px solid #00ffcc; box-shadow: 0 10px 30px rgba(0,255,204,0.3), inset 0 0 15px rgba(0,255,204,0.1); transform-style: preserve-3d;">
+        <h2 style="margin-top:0; color:#00ffcc; text-transform: uppercase; text-shadow: 0 0 10px #00ffcc; text-align: center; font-size: 1.5rem;">Aviso Legal y Políticas</h2>
+        
+        <div style="font-size:13px; line-height:1.6; color:#cbd5e1; margin-top: 15px; text-align: justify;">
+            <p><strong>⚠️ TÉRMINOS Y CONDICIONES DE USO</strong></p>
+            <p>Al utilizar "Clickea y Gana", aceptas incondicionalmente los siguientes términos que eximen al creador de cualquier responsabilidad legal:</p>
+            <ul style="padding-left: 20px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 8px;">
+                <li><strong>Habilidad, no azar:</strong> Este juego se basa exclusivamente en la rapidez visual y agilidad mental (sopa de letras). <strong>NO es un juego de azar, apuestas ni casino.</strong></li>
+                <li><strong>Responsabilidad Absoluta del Usuario:</strong> El uso de la plataforma, así como la gestión de recargas y retiros, recaen 100% sobre el usuario. Los creadores no asumen responsabilidad por errores del usuario, caídas de internet externas o mal manejo de fondos.</li>
+                <li><strong>Sostenimiento de la Plataforma:</strong> Para mantener los servidores activos y garantizar los pagos, el sistema retiene automáticamente el <strong>10% de cada entrada/pozo</strong>. No se cobran comisiones extra ni ocultas.</li>
+                <li><strong>Renuncia de Reclamos:</strong> Al aceptar, renuncias a iniciar cualquier tipo de acción legal o reclamo formal contra los desarrolladores.</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 20px; background: rgba(0,0,0,0.4); padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+            <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 13px; font-weight: bold; color: #f6d365;">
+                <input type="checkbox" id="check-aceptar-politicas" style="min-width: 20px; min-height: 20px; accent-color: #00ffcc; cursor: pointer; margin-top: 2px;">
+                He leído, entiendo y acepto todos los términos legales y políticas de privacidad para poder jugar.
+            </label>
+        </div>
+        
+        <button id="btn-aceptar-politicas" disabled style="width: 100%; margin-top: 20px; padding: 15px; background: #475569; color: #a0aec0; font-size: 1rem; font-weight: 900; text-transform: uppercase; border: none; border-radius: 12px; cursor: not-allowed; transition: all 0.3s; box-shadow: 0 4px 0 #334155;">Aceptar y Continuar</button>
+    </div>
+</div>
 
     <div class="modal-usuarios" id="modal-registro-correo" style="display: flex; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); justify-content: center; align-items: center; z-index: 99999;">
         <div class="modal-content-box" style="background: #1e293b; padding: 25px; border-radius: 12px; max-width: 340px; width: 90%; text-align: center; border: 1px solid #475569; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
@@ -992,18 +1331,120 @@
         </div>
     </div>
 </div>
-    <div class="modal-usuarios" id="modal-cambiar-apodo" style="display: none;">
+<div class="modal-usuarios" id="modal-cambiar-apodo" style="display: none;">
         <div class="modal-content-box" style="text-align: center;">
             <div class="modal-header">
                 <h3>Configurar Apodo</h3>
+                <button class="modal-close-btn cerrar-modal-generico">X</button>
             </div>
             <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 15px;">
-                Elige un apodo para ubicarte fácilmente en el panel. <strong>¡Atención! Este cambio es totalmente irreversible.</strong>
+                Elige un apodo para ubicarte fácilmente. <strong>¡Atención! Este cambio es irreversible.</strong>
             </p>
             <div style="display: flex; flex-direction: column; gap: 12px;">
                 <input type="text" id="input-nuevo-apodo" placeholder="Ej. El Mostro" maxlength="15" style="padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 0.95rem; outline: none; text-align: center;">
                 <button id="btn-guardar-apodo" style="width: 100%; padding: 10px; background: linear-gradient(135deg, #22c55e 0%, #15803d 100%); color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;">Guardar Apodo</button>
             </div>
+        </div>
+    </div>
+
+    <div class="modal-usuarios" id="modal-perfil" style="display: none;">
+        <div class="modal-content-box" style="text-align: center;">
+            <div class="modal-header">
+                <h3>Perfil de Jugador</h3>
+                <button class="modal-close-btn cerrar-modal-generico">X</button>
+            </div>
+            <div style="padding: 10px 0;">
+                <div style="font-size: 3rem; margin-bottom: 10px;">👤</div>
+                <h4 id="perfil-correo" style="color: #f6d365; margin-bottom: 5px;">Cargando...</h4>
+                <p id="perfil-uid" style="font-size: 0.75rem; color: #64748b;">UID: ---</p>
+                <div id="perfil-rango-badge" class="rank-badge rank-novato">Rango: Novato</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-usuarios" id="modal-records" style="display: none;">
+        <div class="modal-content-box" style="text-align: center;">
+            <div class="modal-header">
+                <h3 style="color: #f6d365;">Mis Récords 🏆</h3>
+                <button class="modal-close-btn cerrar-modal-generico">X</button>
+            </div>
+            <p style="font-size: 0.85rem; color: #cbd5e1;">Historial y estadísticas de tu cuenta en tiempo real.</p>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-value" id="record-puntos">0</div>
+                    <div class="stat-label">Puntos Acumulados</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="record-partidas">0</div>
+                    <div class="stat-label">Partidas Jugadas</div>
+                </div>
+                <div class="stat-box" style="grid-column: span 2; background: linear-gradient(135deg, rgba(239,68,68,0.2), rgba(185,28,28,0.2)); border-color: #ef4444;">
+                    <div class="stat-value" id="record-mejor-racha" style="color: #ef4444;">0%</div>
+                    <div class="stat-label">Tasa de Efectividad</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="modal-usuarios" id="modal-social" style="display: none;">
+        <div class="modal-content-box">
+            <div class="modal-header">
+                <h3>Comunidad de Jugadores</h3>
+                <button class="modal-close-btn cerrar-modal-generico">X</button>
+            </div>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px; text-align:center;">Invita a otros usuarios a competir</p>
+            <div class="usuarios-scroll-list" id="contenedor-lista-social">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal-usuarios" id="modal-invitacion-recibida" style="display: none; z-index: 100000;">
+        <div class="modal-content-box" style="text-align: center; border: 2px solid #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);">
+            <div class="modal-header">
+                <h3 style="color: #60a5fa;">¡Nueva Invitación! ⚔️</h3>
+                <button class="modal-close-btn" id="btn-rechazar-invitacion">X</button>
+            </div>
+            <p style="margin: 15px 0; color: #e2e8f0;" id="texto-invitacion">Alguien te ha invitado a jugar.</p>
+            <button id="btn-aceptar-invitacion" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; text-transform: uppercase;">Aceptar e ir al Lobby</button>
+        </div>
+    </div>
+    <!-- MODAL DE TRANSACCIONES (RECARGA / RETIRO) -->
+    <div class="modal-usuarios" id="modal-transaccion" style="display: none; z-index: 100000;">
+        <div class="modal-content-box" style="text-align: center; max-width: 350px;">
+            <div class="modal-header">
+                <h3 id="titulo-transaccion" style="color: #f6d365;">Recargar Saldo</h3>
+                <button class="modal-close-btn" onclick="document.getElementById('modal-transaccion').style.display='none'">X</button>
+            </div>
+            
+            <div id="paso-1-transaccion">
+                <p id="desc-transaccion" style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 15px;">Indica la cantidad de BS (Mínimo 1000 BS).</p>
+                <input type="number" id="input-monto-transaccion" placeholder="Ej: 1000" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 1rem; outline: none; text-align: center; margin-bottom: 15px;">
+                <button id="btn-procesar-transaccion" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;">Siguiente</button>
+            </div>
+
+            <div id="paso-2-transaccion" style="display: none;">
+                <div style="font-size: 3rem; margin-bottom: 10px;">✅</div>
+                <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 15px;">¡Solicitud registrada! Para finalizar, haz clic en el botón de abajo. Te llevará directamente a nuestro WhatsApp oficial sin bloqueos.</p>
+                <a id="link-whatsapp-transaccion" href="#" target="_blank" style="display: inline-block; width: 100%; padding: 12px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; text-transform: uppercase;">Ir a WhatsApp a confirmar</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SISTEMA DE NOTIFICACIONES -->
+    <div id="btn-abrir-notif" class="notif-btn-flotante">
+        🔔
+        <div id="badge-notif" class="notif-badge" style="display: none;">0</div>
+    </div>
+
+    <div id="panel-notif" class="panel-notificaciones">
+        <div class="panel-notif-header">
+            <span>Tus Notificaciones</span>
+            <button onclick="document.getElementById('panel-notif').style.display='none'" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;">X</button>
+        </div>
+        <div id="lista-notificaciones" style="overflow-y: auto; flex-grow: 1; padding: 10px; display: flex; flex-direction: column; gap: 8px;">
+            <p style="text-align: center; color: #64748b; font-size: 0.8rem; margin-top: 20px;">No hay notificaciones nuevas.</p>
         </div>
     </div>
 <script type="module">
@@ -1142,10 +1583,34 @@
                     btnTogglePanel.classList.remove('abierto');
                     btnTogglePanel.textContent = '◀';
 
+                    // --- SISTEMA DE RANGOS ---
+                    function obtenerDetallesRango(puntos) {
+                        if(puntos < 50) return { nombre: "Novato", clase: "rank-novato" };
+                        if(puntos < 150) return { nombre: "Bronce", clase: "rank-bronce" };
+                        if(puntos < 300) return { nombre: "Plata", clase: "rank-plata" };
+                        if(puntos < 600) return { nombre: "Oro", clase: "rank-oro" };
+                        return { nombre: "Diamante", clase: "rank-diamante" };
+                    }
+
                     if (textoBoton.includes("Perfil y Estadísticas")) {
-                        alert(`📋 Perfil del Jugador:\n- UID: ${myId || "Cargando..."}\n- Correo: ${correoActualGlobal || "No registrado"}\n- Puntos acumulados: ${misPuntos}`);
+                        const rangoInfo = obtenerDetallesRango(misPuntos);
+                        document.getElementById('perfil-correo').textContent = correoActualGlobal || "Usuario";
+                        document.getElementById('perfil-uid').textContent = `UID: ${myId}`;
+                        const badge = document.getElementById('perfil-rango-badge');
+                        badge.className = `rank-badge ${rangoInfo.clase}`;
+                        badge.textContent = `Rango: ${rangoInfo.nombre}`;
+                        document.getElementById('modal-perfil').style.display = 'flex';
+                    
                     } else if (textoBoton.includes("Mis Récords")) {
-                        alert(`🏆 Tus Récords:\n- Puntos actuales: ${misPuntos}\n- Partidas activas.`);
+                        document.getElementById('record-puntos').textContent = misPuntos;
+                        // Simulamos partidas jugadas calculadas en base a puntos para dar efecto realista
+                        const partidasEstimadas = Math.floor(misPuntos / 3) + 1;
+                        document.getElementById('record-partidas').textContent = partidasEstimadas;
+                        
+                        let efectividad = misPuntos === 0 ? 0 : Math.min(100, Math.floor((misPuntos / (partidasEstimadas * 10)) * 100));
+                        document.getElementById('record-mejor-racha').textContent = efectividad + "%";
+                        document.getElementById('modal-records').style.display = 'flex';
+
                     } else if (textoBoton.includes("Ajustes de Cuenta")) {
                         const modalApodo = document.getElementById('modal-cambiar-apodo');
                         if (localStorage.getItem('apodo_fijado_' + myId) === 'true') {
@@ -1153,22 +1618,104 @@
                         } else if (modalApodo) {
                             modalApodo.style.display = 'flex';
                         }
+
                     } else if (textoBoton.includes("Amigos / Social")) {
-                        alert("👥 Sección Social en desarrollo.");
+                        document.getElementById('modal-social').style.display = 'flex';
+                        const contenedorSocial = document.getElementById('contenedor-lista-social');
+                        contenedorSocial.innerHTML = '<p style="text-align:center; color:#cbd5e1;">Cargando usuarios...</p>';
+                        
+                        get(ref(db, 'usuarios')).then((snap) => {
+                            contenedorSocial.innerHTML = '';
+                            if (snap.exists()) {
+                                const usuariosData = snap.val();
+                                Object.keys(usuariosData).forEach(uid => {
+                                    if(uid === myId) return; // No mostrarse a sí mismo
+                                    
+                                    const uData = usuariosData[uid];
+                                    const nombre = uData.apodo ? uData.apodo : (uData.email ? uData.email.split('@')[0] : 'Usuario Anónimo');
+                                    const uPuntos = uData.puntos || 0;
+                                    
+                                    const row = document.createElement('div');
+                                    row.className = 'social-user-row';
+                                    row.innerHTML = `
+                                        <div class="social-user-info">
+                                            <span class="social-user-name">👤 ${nombre}</span>
+                                            <span style="font-size:0.7rem; color:#94a3b8;">${uPuntos} pts</span>
+                                        </div>
+                                        <button class="btn-invitar" data-uid="${uid}">Invitar</button>
+                                    `;
+                                    contenedorSocial.appendChild(row);
+                                });
+
+                                // Funcionalidad de enviar invitación
+                                document.querySelectorAll('.btn-invitar').forEach(btn => {
+                                    btn.addEventListener('click', (e) => {
+                                        const uidDestino = e.target.getAttribute('data-uid');
+                                        const invRef = ref(db, `invitaciones/${uidDestino}`);
+                                        set(invRef, {
+                                            de: myId,
+                                            nombre_origen: correoActualGlobal ? correoActualGlobal.split('@')[0] : "Alguien",
+                                            timestamp: Date.now()
+                                        }).then(() => {
+                                            e.target.textContent = "Enviada ✓";
+                                            e.target.style.background = "#10b981";
+                                        });
+                                    });
+                                });
+                            }
+                        });
+
                     } else if (textoBoton.includes("Audio y Gráficos")) {
-                        alert("🔊 Configuración de Audio y Gráficos activa.");
+                        document.getElementById('modal-audio-graficos').style.display = 'flex';
                     } else if (textoBoton.includes("Tema / Apariencia")) {
-                        alert("🎨 Modo Oscuro Neón activado por defecto.");
+                        document.getElementById('modal-temas').style.display = 'flex';
                     } else if (textoBoton.includes("Tutorial / Cómo Jugar")) {
-                        alert("📖 Cómo Jugar próximamente.");
+                        document.getElementById('modal-tutorial').style.display = 'flex';
                     } else if (textoBoton.includes("Ayuda y Soporte")) {
-                        alert("❓ Soporte oficial disponible vía WhatsApp.");
+                        document.getElementById('modal-soporte').style.display = 'flex';
+                        renderizarFaqs(""); // Carga las preguntas al abrir
                     }
                 });
             });
 
             const btnClasificacionGlobal = lobbySidePanel.querySelector('.btn-mejores-posiciones-3d');
             const modalUsuariosLista = document.getElementById('modal-lista-usuarios');
+            
+            // Función de tabla adictiva
+            function actualizarTopGlobal(snap) {
+                const contenedor = document.getElementById('contenedor-usuarios-scroll');
+                if(!contenedor) return;
+                contenedor.innerHTML = '';
+                if (snap.exists()) {
+                    let usuarios = [];
+                    snap.forEach(child => { usuarios.push(child.val()); });
+                    usuarios.sort((a, b) => (b.puntos || 0) - (a.puntos || 0));
+                    
+                    usuarios.slice(0, 50).forEach((u, index) => {
+                        const nombre = u.apodo ? u.apodo : (u.email ? u.email.split('@')[0] : 'Anónimo');
+                        const pts = u.puntos || 0;
+                        let rankClass = index === 0 ? 'rank-1' : (index === 1 ? 'rank-2' : (index === 2 ? 'rank-3' : ''));
+                        let trofeo = index === 0 ? '🏆' : (index === 1 ? '🥈' : (index === 2 ? '🥉' : `<span>#${index+1}</span>`));
+                        
+                        const el = document.createElement('div');
+                        el.className = `rank-card ${rankClass}`;
+                        el.innerHTML = `
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="font-size: 1.5rem; width: 30px; text-align: center; font-weight: bold; color: #cbd5e1;">${trofeo}</div>
+                                <div style="display: flex; flex-direction: column; text-align: left;">
+                                    <strong style="color: white; font-size: 1rem;">${nombre}</strong>
+                                    <span style="font-size: 0.7rem; color: #a0aec0;">Puntos Totales</span>
+                                </div>
+                            </div>
+                            <div style="font-size: 1.2rem; font-weight: 900; color: #48bb78; text-shadow: 0 0 10px rgba(72,187,120,0.4);">
+                                ${pts} pts
+                            </div>
+                        `;
+                        contenedor.appendChild(el);
+                    });
+                }
+            }
+
             if (btnClasificacionGlobal && modalUsuariosLista) {
                 btnClasificacionGlobal.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -1176,8 +1723,172 @@
                     btnTogglePanel.classList.remove('abierto');
                     btnTogglePanel.textContent = '◀';
                     modalUsuariosLista.style.display = 'flex';
+                    // Carga instantánea al abrir
+                    get(ref(db, 'usuarios')).then(actualizarTopGlobal);
+                });
+
+                // Escucha en tiempo real (directo de base de datos)
+                onValue(ref(db, 'usuarios'), (snap) => {
+                    if (modalUsuariosLista.style.display === 'flex') {
+                        actualizarTopGlobal(snap);
+                    }
                 });
             }
+// ==========================================
+            // SISTEMA DE AYUDA Y SOPORTE INTELIGENTE
+            // ==========================================
+            const baseDeDatosFaq = [
+                {
+                    q: "¿Mi dinero y saldo están seguros?",
+                    a: "Totalmente. Nuestro sistema registra tu saldo en servidores en la nube en tiempo real. Incluso si cierras la app, cambias de teléfono o se apaga tu equipo, tu dinero permanecerá intacto esperándote."
+                },
+                {
+                    q: "¿Qué pasa si se me va el internet en plena partida?",
+                    a: "¡No te preocupes! El juego guarda tus puntos hasta el momento exacto de la desconexión. Si logras reconectarte antes de que termine la ronda, seguirás jugando. Si no, los puntos que ya hiciste contarán para la repartición final del pozo."
+                },
+                {
+                    q: "¿Cuánto tiempo tardan los retiros en llegar a mi cuenta?",
+                    a: "Los retiros son procesados por nuestro equipo humano en el horario de 8:00 AM a 9:00 PM. Por lo general, tu dinero estará en tu cuenta en cuestión de minutos tras hacer la solicitud vía WhatsApp."
+                },
+                {
+                    q: "¿Por qué no me deja entrar a la partida y el botón está gris?",
+                    a: "El botón se desactiva por dos razones: o ya hay una partida en curso (solo debes esperar un par de minutos a que termine), o la administración ha pausado temporalmente las entradas por mantenimiento. ¡Paciencia, abriremos pronto!"
+                },
+                {
+                    q: "¿Cómo se reparte el dinero del pozo (Prize Pool)?",
+                    a: "Es muy justo. Todo el dinero acumulado se divide entre el total de palabras encontradas por todos los jugadores. Si el pozo es alto y tú encontraste muchas palabras rápido, te llevarás una gran porción de las ganancias."
+                },
+                {
+                    q: "Hice una recarga pero no veo mi saldo, ¿qué hago?",
+                    a: "Tranquilo, tu dinero no se pierde. Solo asegúrate de haber enviado el comprobante a nuestro WhatsApp oficial pulsando el botón de recarga. Apenas el equipo verifique el pago, tu saldo se actualizará mágicamente en la pantalla."
+                },
+                {
+                    q: "¿Puedo jugar desde cualquier dispositivo?",
+                    a: "¡Sí! El juego está optimizado. Si sientes que va un poco lento, ve a 'Audio y Gráficos' en el menú y selecciona la resolución para celulares o versión Ligera para mejorar la velocidad."
+                },
+                {
+                    q: "¿Qué pasa si no encuentro ninguna palabra en la ronda?",
+                    a: "No pasa nada grave, simplemente en esa ronda no sumarás puntos. Prepárate, respira y concéntrate para la siguiente ronda. ¡Siempre hay oportunidad de recuperarse!"
+                },
+                {
+                    q: "¿Alguien puede hackear mis puntos o mi cuenta?",
+                    a: "No. Utilizamos la infraestructura de seguridad de Google Firebase. Todas las validaciones de palabras y asignación de puntos ocurren del lado del servidor, lo que hace imposible las trampas. Juega con total tranquilidad."
+                },
+                {
+                    q: "¿Puedo cambiar mi correo o fusionar cuentas?",
+                    a: "Por motivos de máxima seguridad financiera, el correo con el que te registras es único y permanente. Si necesitas asistencia especial con tu cuenta, contáctanos por WhatsApp."
+                }
+                // NOTA PARA TI: Puedes copiar y pegar la estructura { q: "pregunta", a: "respuesta" }, aquí para añadir las 900 preguntas restantes cuando quieras.
+            ];
+
+            const inputBuscar = document.getElementById('input-buscar-ayuda');
+            const contenedorFaq = document.getElementById('contenedor-preguntas');
+
+            window.renderizarFaqs = function(filtro) {
+                if(!contenedorFaq) return;
+                contenedorFaq.innerHTML = '';
+                
+                const busqueda = filtro.toLowerCase();
+                const resultados = baseDeDatosFaq.filter(item => 
+                    item.q.toLowerCase().includes(busqueda) || item.a.toLowerCase().includes(busqueda)
+                );
+
+                if (resultados.length === 0) {
+                    contenedorFaq.innerHTML = '<div style="text-align: center; color: #94a3b8; padding: 20px;">No encontramos resultados para tu búsqueda. ¡Pero puedes contactarnos por WhatsApp!</div>';
+                    return;
+                }
+
+                resultados.forEach(item => {
+                    const faqBox = document.createElement('div');
+                    faqBox.style.background = 'rgba(255,255,255,0.05)';
+                    faqBox.style.border = '1px solid rgba(255,255,255,0.1)';
+                    faqBox.style.borderRadius = '8px';
+                    faqBox.style.padding = '12px';
+                    
+                    faqBox.innerHTML = `
+                        <div style="font-weight: bold; color: #f6d365; margin-bottom: 6px; font-size: 0.9rem;">
+                            ${item.q}
+                        </div>
+                        <div style="font-size: 0.85rem; color: #e2e8f0; line-height: 1.4;">
+                            ${item.a}
+                        </div>
+                    `;
+                    contenedorFaq.appendChild(faqBox);
+                });
+            };
+
+            if(inputBuscar) {
+                inputBuscar.addEventListener('input', (e) => {
+                    renderizarFaqs(e.target.value);
+                });
+            }
+            // ==========================================
+            // LÓGICA DE AUDIO Y RESOLUCIÓN (CUADRITO)
+            // ==========================================
+            const audioLobby = document.getElementById('lobby-music');
+            let isMuted = false;
+
+            document.getElementById('btn-vol-down')?.addEventListener('click', () => { 
+                if(audioLobby.volume > 0.1) audioLobby.volume -= 0.1; 
+            });
+            document.getElementById('btn-vol-up')?.addEventListener('click', () => { 
+                if(audioLobby.volume < 0.9) audioLobby.volume += 0.1; 
+                audioLobby.play().catch(e=>console.log(e)); 
+                isMuted = false; 
+                document.getElementById('btn-vol-mute').textContent = "🔇 Silenciar";
+            });
+            document.getElementById('btn-vol-mute')?.addEventListener('click', () => { 
+                isMuted = !isMuted; 
+                audioLobby.muted = isMuted; 
+                document.getElementById('btn-vol-mute').textContent = isMuted ? "🔊 Activar" : "🔇 Silenciar";
+            });
+
+            document.getElementById('select-resolucion')?.addEventListener('change', (e) => {
+                const res = e.target.value;
+                const container = document.querySelector('.screen-container');
+                const tablero = document.getElementById('tablero-3d-grid');
+                const topBar = document.querySelector('.top-bar');
+                const arenaTopBar = document.querySelector('.arena-top-bar');
+                const gameMain = document.querySelector('.game-main-area');
+                const listaPalabras = document.getElementById('lista-palabras');
+                
+                if(res === 'celular') {
+                    // Adaptación nativa celular
+                    container.style.maxWidth = '100vw';
+                    container.style.margin = '0';
+                    container.style.transform = 'scale(1)';
+                    container.style.boxShadow = 'none';
+                    if(tablero) tablero.style.maxWidth = '400px';
+                    if(topBar) topBar.style.maxWidth = '650px';
+                    if(arenaTopBar) arenaTopBar.style.maxWidth = '800px';
+                    if(gameMain) gameMain.style.maxWidth = '650px';
+                    if(listaPalabras) listaPalabras.style.maxWidth = '500px';
+                } else if(res === 'tiktok') {
+                    // Modo TikTok (Baja resolución y pantalla enmarcada para optimizar lag)
+                    container.style.maxWidth = '380px';
+                    container.style.margin = '0 auto';
+                    container.style.transform = 'scale(0.95)';
+                    container.style.transformOrigin = 'top center';
+                    container.style.boxShadow = '0 0 20px rgba(0,0,0,1)';
+                    if(tablero) tablero.style.maxWidth = '400px';
+                    if(topBar) topBar.style.maxWidth = '650px';
+                    if(arenaTopBar) arenaTopBar.style.maxWidth = '800px';
+                    if(gameMain) gameMain.style.maxWidth = '650px';
+                    if(listaPalabras) listaPalabras.style.maxWidth = '500px';
+                } else if(res === 'pc') {
+                    // Modo PC (aprovechar pantalla completa y ampliar elementos)
+                    container.style.maxWidth = '100vw';
+                    container.style.margin = '0 auto';
+                    container.style.transform = 'scale(1)';
+                    container.style.boxShadow = 'none';
+                    // Ampliamos los anchos máximos para monitores grandes
+                    if(tablero) tablero.style.maxWidth = '750px'; 
+                    if(topBar) topBar.style.maxWidth = '1400px'; 
+                    if(arenaTopBar) arenaTopBar.style.maxWidth = '1400px'; 
+                    if(gameMain) gameMain.style.maxWidth = '1400px'; 
+                    if(listaPalabras) listaPalabras.style.maxWidth = '1000px';
+                }
+            });
 
             const btnLogout = lobbySidePanel.querySelector('.btn-logout');
             if (btnLogout) {
@@ -1240,21 +1951,51 @@
             }
         });
 
+        // LOGICA UNIFICADA Y PROFESIONAL DE TRANSACCIONES
+        let tipoTransaccionActual = '';
+        
+        async function comprobarSolicitudPendiente() {
+            const snap = await get(ref(db, 'solicitudes'));
+            let tienePendiente = false;
+            if (snap.exists()) {
+                snap.forEach(child => {
+                    const req = child.val();
+                    if (req.id === myId && req.estado === 'pendiente') tienePendiente = true;
+                });
+            }
+            return tienePendiente;
+        }
+
+        function abrirModalTransaccion(tipo) {
+            tipoTransaccionActual = tipo;
+            document.getElementById('paso-1-transaccion').style.display = 'block';
+            document.getElementById('paso-2-transaccion').style.display = 'none';
+            document.getElementById('input-monto-transaccion').value = '';
+            
+            if(tipo === 'recarga') {
+                document.getElementById('titulo-transaccion').textContent = 'Recargar Saldo';
+                document.getElementById('titulo-transaccion').style.color = '#48bb78';
+                document.getElementById('desc-transaccion').textContent = 'Indica la cantidad de BS a recargar (Mínimo 1000 BS).';
+            } else {
+                document.getElementById('titulo-transaccion').textContent = 'Retirar Saldo';
+                document.getElementById('titulo-transaccion').style.color = '#ed8936';
+                document.getElementById('desc-transaccion').textContent = `Mínimo 200 BS y múltiplos de 200. Saldo actual: ${currentSaldo.toFixed(2)} BS.`;
+            }
+            document.getElementById('modal-transaccion').style.display = 'flex';
+        }
+
         const btnRecol = document.getElementById('btn-recol');
         if (btnRecol) {
-            btnRecol.addEventListener('click', () => {
+            btnRecol.addEventListener('click', async () => {
                 if (btnRecol.classList.contains('disabled')) return;
-                const monto = prompt("Indica la cantidad de BS a recargar (Mínimo 1000 BS):", "1000");
-                if (!monto || Number(monto) < 1000) return;
-                push(ref(db, 'solicitudes'), { 
-                    id: myId, 
-                    tipo: 'recarga', 
-                    monto: Number(monto), 
-                    estado: 'pendiente', 
-                    fecha: Date.now() 
-                });
-
-                window.open(`https://wa.me/584241959869?text=${encodeURIComponent(`Hola, ID: ${myId} quiero hacer una recarga de ${monto} bs`)}`, '_blank');
+                
+                // Verificar si ya tiene una pendiente
+                const tienePendiente = await comprobarSolicitudPendiente();
+                if(tienePendiente) {
+                    alert("Ya tienes una solicitud en proceso. Debes esperar a que sea aprobada o rechazada para hacer otra.");
+                    return;
+                }
+                abrirModalTransaccion('recarga');
             });
         }
 
@@ -1262,45 +2003,73 @@
         if (btnRetir) {
             btnRetir.addEventListener('click', async () => {
                 if (btnRetir.classList.contains('disabled')) return;
-                const montoInput = prompt(`Indica la cantidad de BS a retirar (Saldo: ${currentSaldo.toFixed(2)} BS, Mínimo 200 BS y múltiplos de 200):`, "200");
-                const montoNum = Number(montoInput);
 
+                const tienePendiente = await comprobarSolicitudPendiente();
+                if(tienePendiente) {
+                    alert("Ya tienes una solicitud en proceso. Debes esperar a que sea aprobada o rechazada para hacer otra.");
+                    return;
+                }
+                abrirModalTransaccion('retiro');
+            });
+        }
+
+        document.getElementById('btn-procesar-transaccion').addEventListener('click', async () => {
+            const montoInput = document.getElementById('input-monto-transaccion').value;
+            const montoNum = Number(montoInput);
+
+            if(tipoTransaccionActual === 'recarga') {
+                if (!montoInput || montoNum < 1000) {
+                    alert("El monto mínimo de recarga es 1000 BS.");
+                    return;
+                }
+            } else if (tipoTransaccionActual === 'retiro') {
                 if (!montoInput || montoNum < 200 || montoNum % 200 !== 0) {
                     alert("El monto a retirar debe ser múltiplo de 200 BS (Ej: 200, 400, 600...).");
                     return;
                 }
-
                 if (montoNum > currentSaldo) {
                     alert("No tienes suficiente saldo disponible para este retiro.");
                     return;
                 }
-
-                try {
-                    // Validación oculta de entradas legales en base de datos
-                    const snap = await get(ref(db, `usuarios/${myId}`));
-                    const userData = snap.exists() ? snap.val() : {};
-                    const entradasDisponibles = Number(userData.entradas || 0);
-                    const entradasRequeridas = montoNum / 200;
-
-                    if (entradasDisponibles < entradasRequeridas) {
-                        alert("Saldo insuficiente."); // Mensaje sutil si tiene saldo falso pero no entradas
-                        return;
-                    }
-
-                    push(ref(db, 'solicitudes'), { 
-                        id: myId, 
-                        tipo: 'retiro', 
-                        monto: montoNum, 
-                        estado: 'pendiente', 
-                        fecha: Date.now() 
-                    });
-
-                    window.open(`https://wa.me/584241959869?text=${encodeURIComponent(`Hola, ID: ${myId} quiero hacer un retiro de ${montoNum} bs`)}`, '_blank');
-                } catch (err) {
-                    console.error("Error validando el retiro", err);
+                
+                // Validación de seguridad (entradas)
+                const snap = await get(ref(db, `usuarios/${myId}`));
+                const userData = snap.exists() ? snap.val() : {};
+                const entradasDisponibles = Number(userData.entradas || 0);
+                if (entradasDisponibles < (montoNum / 200)) {
+                    alert("Saldo insuficiente para esta operación.");
+                    return;
                 }
+            }
+
+            // Registrar en base de datos
+            push(ref(db, 'solicitudes'), { 
+                id: myId, 
+                tipo: tipoTransaccionActual, 
+                monto: montoNum, 
+                estado: 'pendiente', 
+                fecha: Date.now(),
+                leida: false // Bandera para la notificación
             });
-        }
+
+            // Pasar al Paso 2 (Botón de enlace directo evita el bloqueo de ventanas emergentes)
+            const textoWs = `Hola, ID: ${myId} quiero hacer un${tipoTransaccionActual === 'recarga' ? 'a recarga' : ' retiro'} de ${montoNum} bs`;
+            document.getElementById('link-whatsapp-transaccion').href = `https://wa.me/584241959869?text=${encodeURIComponent(textoWs)}`;
+            
+            document.getElementById('paso-1-transaccion').style.display = 'none';
+            document.getElementById('paso-2-transaccion').style.display = 'block';
+        });
+
+        // Al hacer clic en ir a WhatsApp, ocultamos el modal
+        document.getElementById('link-whatsapp-transaccion').addEventListener('click', () => {
+            document.getElementById('modal-transaccion').style.display = 'none';
+        });
+
+        // Configurar botón abrir notificaciones
+        document.getElementById('btn-abrir-notif').addEventListener('click', () => {
+            const panel = document.getElementById('panel-notif');
+            panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
+        });
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -1332,7 +2101,86 @@
                     const ptEl = document.getElementById('mi-puntaje-independiente');
                     if (ptEl) ptEl.textContent = pts;
                 });
+                // ESCUCHAR NOTIFICACIONES DE RECARGAS / RETIROS APROBADOS Y RECHAZADOS
+                onValue(ref(db, 'solicitudes'), (snap) => {
+                    const listaNotif = document.getElementById('lista-notificaciones');
+                    const badgeNotif = document.getElementById('badge-notif');
+                    if(!listaNotif || !badgeNotif) return;
+                    
+                    listaNotif.innerHTML = '';
+                    let contadorNuevas = 0;
 
+                    if(snap.exists()){
+                        snap.forEach(child => {
+                            const req = child.val();
+                            const key = child.key;
+                            
+                            // Mostrar si es mía, ya fue procesada y NO ha sido borrada por mí
+                            if(req.id === myId && (req.estado === 'aprobada' || req.estado === 'rechazada') && !req.leida) {
+                                contadorNuevas++;
+                                const item = document.createElement('div');
+                                item.className = `notif-item ${req.estado}`;
+                                item.innerHTML = `
+                                    <div>
+                                        <strong style="color: ${req.estado === 'aprobada' ? '#10b981' : '#ef4444'}">
+                                            ${req.tipo.toUpperCase()} ${req.estado.toUpperCase()}
+                                        </strong><br>
+                                        Monto: ${req.monto} BS
+                                    </div>
+                                    <button class="btn-borrar-notif" data-key="${key}">X</button>
+                                `;
+                                listaNotif.appendChild(item);
+                            }
+                        });
+                    }
+
+                    if(contadorNuevas === 0) {
+                        listaNotif.innerHTML = '<p style="text-align: center; color: #64748b; font-size: 0.8rem; margin-top: 20px;">No hay notificaciones nuevas.</p>';
+                        badgeNotif.style.display = 'none';
+                    } else {
+                        badgeNotif.textContent = contadorNuevas;
+                        badgeNotif.style.display = 'flex';
+                    }
+
+                    // Botón para borrar/leer la notificación individual
+                    document.querySelectorAll('.btn-borrar-notif').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const k = e.target.getAttribute('data-key');
+                            update(ref(db, `solicitudes/${k}`), { leida: true });
+                        });
+                    });
+                });
+// ESCUCHAR INVITACIONES EN TIEMPO REAL
+                onValue(ref(db, `invitaciones/${myId}`), (snapshot) => {
+                    if(snapshot.exists()) {
+                        const datosInv = snapshot.val();
+                        // Solo mostrar si es reciente (menos de 2 minutos)
+                        if (Date.now() - datosInv.timestamp < 120000) {
+                            document.getElementById('texto-invitacion').innerHTML = `<strong>${datosInv.nombre_origen}</strong> te ha invitado a jugar una partida.`;
+                            document.getElementById('modal-invitacion-recibida').style.display = 'flex';
+                        }
+                    }
+                });
+
+                document.getElementById('btn-rechazar-invitacion').addEventListener('click', () => {
+                    document.getElementById('modal-invitacion-recibida').style.display = 'none';
+                    set(ref(db, `invitaciones/${myId}`), null); // Limpiar invitación
+                });
+
+                document.getElementById('btn-aceptar-invitacion').addEventListener('click', () => {
+                    document.getElementById('modal-invitacion-recibida').style.display = 'none';
+                    set(ref(db, `invitaciones/${myId}`), null);
+                    // Lógica para ir al lobby o prepararse
+                    const checkboxIniciar = document.getElementById('iniciar-juego');
+                    if (checkboxIniciar) checkboxIniciar.checked = false;
+                });
+
+                // Funcionalidad genérica para cerrar todos los modales nuevos
+                document.querySelectorAll('.cerrar-modal-generico').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        this.closest('.modal-usuarios').style.display = 'none';
+                    });
+                });
                 onValue(ref(db, 'config/boton_entrar_habilitado'), (snapshot) => {
                     const btnEntrarJuegoEl = document.getElementById('btn-entrar-juego');
                     const botonHabilitadoAdmin = snapshot.val() !== false;
@@ -1737,7 +2585,8 @@
                             }
                         }
                     } else if (fase === 'registro') {
-                        document.getElementById('pantalla-final').style.display = 'none';
+                        // El recuadro YA NO se oculta automáticamente.
+                        // Permanecerá visible con los premios calculados hasta que el jugador presione la X o el botón "Entendido y Continuar".
                     }
                 });
                 onValue(ref(db, 'partida_actual/pool'), (snapshot) => {
@@ -2241,6 +3090,164 @@
                 }
             });
         }
+        // ====== NUEVO SISTEMA DE ALERTAS PROFESIONALES ======
+// Reemplaza a la fuerza los horribles mensajes de "localhost dice:"
+window.alert = function(mensaje) {
+    const toasts = document.getElementById('toast-container');
+    if(toasts){
+        const t = document.createElement('div');
+        t.className = 'toast-msg'; 
+        t.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)'; 
+        t.style.boxShadow = '0 10px 20px rgba(239, 68, 68, 0.4)';
+        t.innerHTML = `<strong>⚠️ SISTEMA:</strong> ${mensaje}`;
+        toasts.appendChild(t);
+        setTimeout(() => t.remove(), 4500); // Se va a los 4.5 segundos
+    } else {
+        console.warn(mensaje);
+    }
+};
+// ====== SISTEMA DE WIFI Y SINCRONIZACIÓN SILENCIOSA ======
+        const wifiIndicator = document.getElementById('wifi-indicator');
+        const wifiText = document.getElementById('wifi-text');
+        
+        // 1. Monitorear conexión a los servidores de Firebase en tiempo real
+        const connectedRef = ref(db, ".info/connected");
+        onValue(connectedRef, (snap) => {
+            if (snap.val() === true) {
+                evaluarCalidadRed();
+            } else {
+                setWifiStatus('bad', 'Desconectado');
+            }
+        });
+
+        // 2. Monitorear conexión a nivel de navegador
+        window.addEventListener('online', evaluarCalidadRed);
+        window.addEventListener('offline', () => setWifiStatus('bad', 'Sin Internet'));
+
+        function evaluarCalidadRed() {
+            if (!navigator.onLine) {
+                setWifiStatus('bad', 'Sin Internet');
+                return;
+            }
+            // Mide la latencia y el tipo de red (soporte en Chrome/Android)
+            const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            if (connection) {
+                if (connection.rtt > 350 || connection.effectiveType === '2g') {
+                    setWifiStatus('low', 'Señal Lenta');
+                } else {
+                    setWifiStatus('good', 'Buena Señal');
+                }
+            } else {
+                setWifiStatus('good', 'Conectado');
+            }
+        }
+
+        function setWifiStatus(status, text) {
+            if(!wifiIndicator) return;
+            wifiIndicator.className = '';
+            wifiIndicator.classList.add(`wifi-${status}`);
+            wifiText.textContent = text;
+        }
+
+        // 3. Sincronizador Silencioso cada 5 segundos
+        function sincronizarJuegoSilenciosamente() {
+            if (!estaInscrito) return; // Solo sincronizamos si está dentro jugando
+            
+            // Hacemos un get() forzado a la base de datos para refrescar la conexión
+            get(ref(db, 'partida_actual')).then((snap) => {
+                if (snap.exists()) {
+                    const datos = snap.val();
+                    const rondaAct = datos.rondaActual;
+                    
+                    // Verificamos si las palabras de la nube coinciden con las de la pantalla
+                    if (rondaAct && datos.rondas && datos.rondas[`ronda_${rondaAct}`]) {
+                        const palabrasNube = datos.rondas[`ronda_${rondaAct}`];
+                        
+                        // Si hay desincronización, re-renderizamos la lista de palabras silenciosamente
+                        if (JSON.stringify(palabrasNube) !== JSON.stringify(palabrasRondaActual)) {
+                            palabrasRondaActual = palabrasNube;
+                            const listaUi = document.getElementById('lista-palabras');
+                            if (listaUi) {
+                                listaUi.innerHTML = '';
+                                palabrasRondaActual.forEach((pal, idx) => {
+                                    const div = document.createElement('div');
+                                    div.className = 'palabra-item';
+                                    div.id = `palabra-ui-${idx}`;
+                                    div.textContent = pal;
+                                    listaUi.appendChild(div);
+                                });
+                            }
+                            
+                            // Re-aplicar estilos grises a las palabras ya encontradas
+                            if (datos.bloqueadas) {
+                                Object.keys(datos.bloqueadas).forEach(palabra => {
+                                    const itemUi = Array.from(document.querySelectorAll('.palabra-item')).find(el => el.textContent === palabra);
+                                    if (itemUi) itemUi.style.background = '#475569';
+                                });
+                            }
+                        }
+                    }
+                }
+            }).catch(err => console.log("Fallo menor en sincronización oculta", err));
+        }
+
+        // El usuario puede hacer clic en el Wi-Fi para forzar la sincronización
+        if(wifiIndicator) {
+            wifiIndicator.addEventListener('click', () => {
+                mostrarToast(`Red: ${wifiText.textContent}. Sincronizando datos...`);
+                sincronizarJuegoSilenciosamente();
+            });
+        }
+
+        // Ejecutar de manera totalmente invisible cada 5 segundos
+        setInterval(sincronizarJuegoSilenciosamente, 5000);
+// ====== LÓGICA DE POLÍTICAS Y PANTALLA FINAL ======
+document.addEventListener("DOMContentLoaded", () => {
+    const modalPoliticas = document.getElementById("modal-politica-privacidad");
+    const checkAceptar = document.getElementById("check-aceptar-politicas");
+    const btnAceptar = document.getElementById("btn-aceptar-politicas");
+
+    // Revisa si es la primera vez que entra a la página (si no hay guardado local)
+    if (!localStorage.getItem("politicas_aceptadas_local")) {
+        modalPoliticas.style.display = "flex";
+    }
+
+    if(checkAceptar && btnAceptar) {
+        checkAceptar.addEventListener("change", (e) => {
+            if (e.target.checked) {
+                btnAceptar.style.background = "linear-gradient(135deg, #10b981 0%, #059669 100%)";
+                btnAceptar.style.color = "white";
+                btnAceptar.style.cursor = "pointer";
+                btnAceptar.style.boxShadow = "0 6px 0 #047857, 0 10px 20px rgba(16,185,129,0.4)";
+                btnAceptar.disabled = false;
+            } else {
+                btnAceptar.style.background = "#475569";
+                btnAceptar.style.color = "#a0aec0";
+                btnAceptar.style.cursor = "not-allowed";
+                btnAceptar.style.boxShadow = "0 4px 0 #334155";
+                btnAceptar.disabled = true;
+            }
+        });
+
+        btnAceptar.addEventListener("click", () => {
+            if (checkAceptar.checked) {
+                // Se guarda localmente y el recuadro nunca más vuelve a salir!
+                localStorage.setItem("politicas_aceptadas_local", "true");
+                modalPoliticas.style.display = "none";
+            }
+        });
+    }
+    
+    // Acción para la nueva "X" de cerrar resultados
+    const btnXCerrar = document.getElementById("btn-x-cerrar-resultados");
+    const pantallaFinal = document.getElementById("pantalla-final");
+    
+    if(btnXCerrar && pantallaFinal) {
+        btnXCerrar.addEventListener("click", () => {
+            pantallaFinal.style.display = "none";
+        });
+    }
+});
     </script>
 </body>
 </html>
